@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>المحاضرة 6 — SSB, VSB & FDM | دليل المعركة الدراسي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          arabic: ['Cairo', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    },
+    chtml: { scale: 1.05 },
+    startup: {
+      ready: () => {
+        MathJax.startup.defaultReady();
+      }
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #05060a;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(56,189,248,0.15), transparent),
+      radial-gradient(ellipse 80% 50% at 100% 0%, rgba(168,85,247,0.12), transparent);
+    color: #e2e8f0;
+  }
+  .math-box { direction: ltr; text-align: center; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0b0d14; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  ::selection { background: #0ea5e9; color: #fff; }
+
+  .glass {
+    background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(6px);
+  }
+  .card-glow { transition: all .25s ease; }
+  .card-glow:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(56,189,248,0.35); }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(90deg); }
+  .chev { transition: transform .25s ease; }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ""; position: absolute; right: 0; bottom: -4px; height: 2px; width: 0%;
+    background: linear-gradient(90deg,#38bdf8,#a855f7); transition: width .25s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  .badge { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; }
+
+  .fade-up { animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(14px);} to {opacity:1; transform:none;} }
+
+  .pillar-line { background: linear-gradient(180deg, transparent, currentColor, transparent); }
+</style>
+</head>
+<body class="font-arabic antialiased leading-relaxed">
+
+<!-- ============ NAV ============ -->
+<header class="sticky top-0 z-50 border-b border-white/10 bg-[#05060a]/85 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2 shrink-0">
+      <span class="text-2xl">⚡</span>
+      <span class="font-black text-lg bg-gradient-to-l from-sky-400 to-fuchsia-400 bg-clip-text text-transparent">المحاضرة 6</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 text-sm text-slate-300 overflow-x-auto">
+      <a href="#big-picture" class="nav-link hover:text-sky-300">الفكرة العامة</a>
+      <a href="#concepts" class="nav-link hover:text-sky-300">خريطة المفاهيم</a>
+      <a href="#formulas" class="nav-link hover:text-sky-300">ترسانة القوانين</a>
+      <a href="#archetypes" class="nav-link hover:text-sky-300">أنماط المسائل</a>
+      <a href="#decision" class="nav-link hover:text-sky-300">محرك القرار</a>
+      <a href="#traps" class="nav-link hover:text-sky-300">الأخطاء الشائعة</a>
+      <a href="#examples" class="nav-link hover:text-sky-300">أمثلة محلولة</a>
+      <a href="#conceptual" class="nav-link hover:text-sky-300">الأسئلة المفاهيمية</a>
+      <a href="#command" class="nav-link hover:text-sky-300">بطاقة الـ60 ثانية</a>
+    </nav>
+    <a href="#command" class="hidden sm:inline-flex items-center gap-1 rounded-full bg-gradient-to-l from-sky-500 to-fuchsia-500 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-sky-500/20 shrink-0">
+      🎯 مراجعة سريعة
+    </a>
+  </div>
+  <div class="lg:hidden overflow-x-auto px-4 pb-3 flex gap-4 text-xs text-slate-400 whitespace-nowrap">
+    <a href="#big-picture" class="hover:text-sky-300">الفكرة العامة</a>
+    <a href="#concepts" class="hover:text-sky-300">المفاهيم</a>
+    <a href="#formulas" class="hover:text-sky-300">القوانين</a>
+    <a href="#archetypes" class="hover:text-sky-300">أنماط المسائل</a>
+    <a href="#decision" class="hover:text-sky-300">محرك القرار</a>
+    <a href="#traps" class="hover:text-sky-300">الأخطاء</a>
+    <a href="#examples" class="hover:text-sky-300">أمثلة</a>
+    <a href="#conceptual" class="hover:text-sky-300">مفاهيمي</a>
+    <a href="#command" class="hover:text-sky-300">الملخص</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-14 text-center fade-up">
+    <p class="badge inline-block text-xs sm:text-sm text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-full px-4 py-1 mb-6">
+      COMMUNICATIONS ENGINEERING · YEAR 3 · EXAM PREP
+    </p>
+    <h1 class="text-4xl sm:text-6xl font-black leading-tight">
+      <span class="bg-gradient-to-l from-sky-400 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">
+        دليل المعركة المرجعي
+      </span>
+    </h1>
+    <h2 class="mt-3 text-xl sm:text-3xl font-extrabold text-slate-200">
+      التضمين الخطي — الجزء الثاني: SSB, VSB & FDM
+    </h2>
+    <p class="mt-6 max-w-3xl mx-auto text-slate-400 text-base sm:text-lg">
+      قبل المحاضرة الخامسة تعلمت كيف تضمّن إشارة على حامل — لكنك كنت تبثّ بإسراف: الـ DSB (AM) يضاعف الحيز الترددي المطلوب،
+      ويهدر نصف الطاقة على حامل لا يحمل أي معلومة. هذه المحاضرة هي الرد الهندسي على هذا الهدر، وتُجيب عن سؤال واحد:
+      <span class="text-sky-300 font-bold">هل يمكننا إرسال نفس المعلومة باستخدام طيف أقل؟</span>
+    </p>
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto text-right">
+      <div class="glass rounded-2xl p-5 card-glow">
+        <div class="text-2xl mb-2">📡</div>
+        <div class="font-bold text-sky-300">SSB</div>
+        <p class="text-sm text-slate-400 mt-1">الإجابة المتطرفة: أرسل شقاً جانبياً واحداً فقط، احذف الحامل، ونصّف الحيز الترددي.</p>
+      </div>
+      <div class="glass rounded-2xl p-5 card-glow">
+        <div class="text-2xl mb-2">📺</div>
+        <div class="font-bold text-fuchsia-300">VSB</div>
+        <p class="text-sm text-slate-400 mt-1">الحل الوسط العملي عندما يستحيل تصنيع مرشّح SSB الحاد (كإشارات الفيديو).</p>
+      </div>
+      <div class="glass rounded-2xl p-5 card-glow">
+        <div class="text-2xl mb-2">🧩</div>
+        <div class="font-bold text-amber-300">FDM</div>
+        <p class="text-sm text-slate-400 mt-1">هنا يُثمر كل هذا: استخدام SSB لكل قناة صوتية يضاعف عدد القنوات في نفس الطيف — هكذا بُنيت شبكة الهاتف.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 max-w-3xl mx-auto glass rounded-2xl p-6 border-r-4 border-amber-400 text-right">
+      <p class="text-sm text-amber-300 font-bold mb-2">🎭 التشبيه الرئيسي</p>
+      <p class="text-slate-300 text-sm sm:text-base">
+        الـ DSB-AM أشبه بإرسال رسالة عبر البريد بإرسال الظرف مرتين — مرة للعنوان الأيسر، ومرة للعنوان الأيمن، بالإضافة إلى الظرف نفسه.
+        أما الـ SSB فهو إرسال نسخة واحدة فقط، بلا ظرف، والمستقبل يعرف عنوان الرد مسبقاً.
+        و FDM أشبه باستخدام شاحنة بريد واحدة لنقل مئات الرسائل الفردية في آنٍ واحد، كل واحدة في خانتها المُسمّاة.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 1: BIG PICTURE ============ -->
+<section id="big-picture" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">🧭</span>
+    <h2 class="text-2xl sm:text-3xl font-black">الفكرة العامة — DNA الفصل</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5">
+    <div class="glass rounded-2xl p-6 border-t-4 border-sky-400 card-glow">
+      <h3 class="font-bold text-sky-300 mb-2">المحاضرة 5 (سابقاً)</h3>
+      <p class="text-sm text-slate-400">أدوات DSB/AM: تضمين إشارة على حامل باستخدام الشقين الجانبيين كاملين.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 border-t-4 border-fuchsia-400 card-glow">
+      <h3 class="font-bold text-fuchsia-300 mb-2">المحاضرة 6 (هنا)</h3>
+      <p class="text-sm text-slate-400">تكرير هذه الأدوات لكفاءة الطيف: SSB يحذف الازدواجية، VSB يحل مشكلة التطبيق العملي، FDM يجني الثمرة.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 border-t-4 border-amber-400 card-glow">
+      <h3 class="font-bold text-amber-300 mb-2">المحاضرات القادمة (FM)</h3>
+      <p class="text-sm text-slate-400">تتجه بالاتجاه المعاكس: مزيد من الحيز الترددي مقابل مناعة أكبر ضد الضوضاء.</p>
+    </div>
+  </div>
+  <p class="mt-6 text-slate-400 text-sm sm:text-base leading-8">
+    المحاضرة 6 تقف في مفترق الطرق، وتُظهر أن الحيز الترددي والطاقة اختيارات هندسية، وليست قيوداً ثابتة.
+  </p>
+</section>
+
+<!-- ============ SECTION 2: CONCEPT MAP ============ -->
+<section id="concepts" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">🗺️</span>
+    <h2 class="text-2xl sm:text-3xl font-black">خريطة المفاهيم — شبكة المعرفة</h2>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="concept-grid"></div>
+
+  <!-- Dependency map -->
+  <div class="mt-12 glass rounded-2xl p-6 overflow-x-auto">
+    <h3 class="font-bold text-slate-200 mb-4 flex items-center gap-2"><span>🔗</span> خريطة الاعتماديات</h3>
+    <pre class="font-mono text-xs sm:text-sm text-sky-300 leading-7 min-w-[640px]" dir="ltr">
+[DSB-SC / AM — Lec 5]
+        │
+        ├─→ [Hilbert Transform] ─→ [USB/LSB Expressions]
+        │                                   │
+        │                                   ├─→ [SSB Power Formula]
+        │                                   ├─→ [SSB-LC Envelope]
+        │                                   ├─→ [SSB Demodulation Proof]
+        │                                   └─→ [Phase-Shift Generation Method]
+        │
+        ├─→ [Filter Method SSB Generation]
+        │
+        └─→ [SSB Bandwidth = f_m]
+                    │
+                    └─→ [FDM Design] ─→ [Guard Band]
+                                │
+                                └─→ [Carrier Frequency Selection]
+
+[VSB] ← [SSB practical limitation] ← [DC components in video signals]</pre>
+  </div>
+
+  <!-- Pillars -->
+  <div class="mt-8 grid md:grid-cols-3 gap-5">
+    <div class="glass rounded-2xl p-6 border border-sky-500/30 relative">
+      <span class="badge absolute -top-3 right-4 bg-sky-500 text-[10px] font-bold px-2 py-0.5 rounded-full">PILLAR 1</span>
+      <h4 class="font-bold text-sky-300 mt-2 mb-2">تحويل هيلبرت</h4>
+      <p class="text-sm text-slate-400">يدعم كل تعبير SSB، وكل اشتقاق طاقة، وبرهان إزالة تضمين SSB. بدونه، صيغة SSB مجرد رمز يُحفظ؛ ومعه، تنبثق USB/LSB والطاقة والأغلفة بشكل طبيعي.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 border border-fuchsia-500/30 relative">
+      <span class="badge absolute -top-3 right-4 bg-fuchsia-500 text-[10px] font-bold px-2 py-0.5 rounded-full">PILLAR 2</span>
+      <h4 class="font-bold text-fuchsia-300 mt-2 mb-2">صيغ الطاقة الثلاث</h4>
+      <p class="text-sm text-slate-400">أكثر مجموعة حقائق كثافة في الامتحان لهذه المحاضرة. ثلاثة أنظمة، ثلاث صيغ بنمط منهجي — أتقن هذا وتصبح مسائل المقارنة (النمط 3) آلية.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 border border-amber-500/30 relative">
+      <span class="badge absolute -top-3 right-4 bg-amber-500 text-[10px] font-bold px-2 py-0.5 rounded-full">PILLAR 3</span>
+      <h4 class="font-bold text-amber-300 mt-2 mb-2">قواعد حيز FDM</h4>
+      <p class="text-sm text-slate-400">الصيغة $BW_{FDM}=n f_m + nG$ وقاعدة مضاعفة الحامل الرئيسي في AM تظهران في كل مسألة FDM تقريباً. خطأ واحد هنا (عدد نطاقات حماية خاطئ أو نسيان معامل 2) يكلّف المسألة كاملة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: FORMULA ARSENAL ============ -->
+<section id="formulas" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">⚗️</span>
+    <h2 class="text-2xl sm:text-3xl font-black">ترسانة القوانين</h2>
+  </div>
+  <div class="grid gap-6" id="formula-grid"></div>
+
+  <div class="mt-10 glass rounded-2xl p-6">
+    <h3 class="font-bold text-slate-200 mb-4">خريطة العلاقات بين القوانين</h3>
+    <pre class="font-mono text-xs sm:text-sm text-fuchsia-300 leading-7 overflow-x-auto min-w-[640px]" dir="ltr">
+[Hilbert Transform] ─────────────→ [USB/LSB Expressions (F1, F2)]
+         │                                    │
+         │                                    ├──→ [P_SSB (F3)]
+         │                                    ├──→ [SSB-LC Envelope (F9)]
+         │                                    └──→ [Demodulation (F10)]
+         │
+[Carrier Power P_c = A²/2] ──────→ [P_SSB = A²·P_f (F3)]
+                                │
+                                ├──→ [P_DSB = (A²/2)·P_f (F4)]
+                                └──→ [P_AM = (A²/2)[1+m²·P_f] (F5)]
+
+[BW rules (F6)] ─────────────────→ [BW_FDM (F7)] ───→ [BW_tr (F8)]</pre>
+    <div class="mt-5 grid sm:grid-cols-2 gap-4 text-sm">
+      <div class="rounded-xl bg-sky-500/10 border border-sky-500/30 p-4 text-sky-200">
+        ترتيب الطاقة (نفس A، نفس $P_f$، $m \le 1$): <b>$P_{AM} > P_{SSB} > P_{DSB}$</b>
+      </div>
+      <div class="rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/30 p-4 text-fuchsia-200">
+        ترتيب الحيز الترددي: <b>$BW_{DSB} = BW_{AM} > BW_{VSB} > BW_{SSB}$</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: ARCHETYPES ============ -->
+<section id="archetypes" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">🔍</span>
+    <h2 class="text-2xl sm:text-3xl font-black">مكتبة أنماط المسائل</h2>
+  </div>
+  <div class="space-y-4" id="archetype-list"></div>
+
+  <div class="mt-8 glass rounded-2xl overflow-x-auto p-2">
+    <table class="w-full text-sm min-w-[640px]">
+      <thead>
+        <tr class="text-slate-400 border-b border-white/10">
+          <th class="p-3 text-right">#</th>
+          <th class="p-3 text-right">النمط</th>
+          <th class="p-3 text-right">الكلمات المفتاحية المحفّزة</th>
+        </tr>
+      </thead>
+      <tbody id="archetype-index-body" class="divide-y divide-white/5 text-slate-300"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: DECISION ENGINE ============ -->
+<section id="decision" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">🔄</span>
+    <h2 class="text-2xl sm:text-3xl font-black">محرك القرار — خارطة GPS للامتحان</h2>
+  </div>
+  <p class="text-slate-400 mb-6 text-sm sm:text-base">ابدأ من هنا: <b class="text-slate-200">ما الذي تسأل عنه المسألة؟</b></p>
+  <div class="grid md:grid-cols-2 gap-5" id="decision-grid"></div>
+</section>
+
+<!-- ============ SECTION 6: TRAPS ============ -->
+<section id="traps" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">⚠️</span>
+    <h2 class="text-2xl sm:text-3xl font-black">كاشف الأخطاء الشائعة والحالات الحرجة</h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-5" id="traps-grid"></div>
+
+  <div class="mt-10 glass rounded-2xl overflow-x-auto p-2">
+    <h3 class="font-bold text-slate-200 p-4">📏 انضباط الوحدات والإشارات</h3>
+    <table class="w-full text-sm min-w-[640px]">
+      <thead>
+        <tr class="text-slate-400 border-b border-white/10">
+          <th class="p-3 text-right">الموقف</th>
+          <th class="p-3 text-right">القاعدة</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/5 text-slate-300" id="units-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECTION 7+8: WORKED EXAMPLES & STRESS TEST ============ -->
+<section id="examples" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">🔬</span>
+    <h2 class="text-2xl sm:text-3xl font-black">تفكيك الأمثلة المحلولة</h2>
+  </div>
+  <div class="space-y-4" id="worked-list"></div>
+
+  <div class="flex items-center gap-3 mb-8 mt-16">
+    <span class="text-3xl">🧪</span>
+    <h2 class="text-2xl sm:text-3xl font-black">بطارية اختبار الإجهاد</h2>
+  </div>
+  <div class="space-y-4" id="stress-list"></div>
+</section>
+
+<!-- ============ SECTION 9: CONCEPTUAL MASTERY ============ -->
+<section id="conceptual" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">🧠</span>
+    <h2 class="text-2xl sm:text-3xl font-black">كتلة الإتقان المفاهيمي (الـ 20%)</h2>
+  </div>
+  <div class="space-y-3" id="qa-list"></div>
+
+  <div class="mt-10 glass rounded-2xl overflow-x-auto p-4">
+    <h3 class="font-bold text-slate-200 mb-4">مقارنة SSB مقابل DSB-SC مقابل DSB-LC</h3>
+    <table class="w-full text-sm min-w-[640px] text-center">
+      <thead>
+        <tr class="text-slate-400 border-b border-white/10">
+          <th class="p-3">الخاصية</th>
+          <th class="p-3 text-sky-300">SSB-SC</th>
+          <th class="p-3 text-fuchsia-300">DSB-SC</th>
+          <th class="p-3 text-amber-300">DSB-LC (AM)</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/5 text-slate-300">
+        <tr><td class="p-3 font-bold">الحيز الترددي</td><td class="p-3">$f_m$</td><td class="p-3">$2f_m$</td><td class="p-3">$2f_m$</td></tr>
+        <tr><td class="p-3 font-bold">الطاقة</td><td class="p-3">$A^2 P_f$</td><td class="p-3">$\frac{A^2}{2}P_f$</td><td class="p-3">$\frac{A^2}{2}[1+m^2P_f]$</td></tr>
+        <tr><td class="p-3 font-bold">وجود الحامل</td><td class="p-3">لا</td><td class="p-3">لا</td><td class="p-3">نعم</td></tr>
+        <tr><td class="p-3 font-bold">الكشف</td><td class="p-3">تزامني فقط</td><td class="p-3">تزامني</td><td class="p-3">غلافي أو تزامني</td></tr>
+        <tr><td class="p-3 font-bold">التعقيد</td><td class="p-3">عالٍ</td><td class="p-3">متوسط</td><td class="p-3">منخفض</td></tr>
+        <tr><td class="p-3 font-bold">التطبيق</td><td class="p-3">راديو HF، هاتف FDM</td><td class="p-3">اتصالات رقمية</td><td class="p-3">بث AM</td></tr>
+      </tbody>
+    </table>
+    <p class="text-sm text-slate-400 mt-4">SSB هو الأكفأ من حيث الحيز الترددي. DSB-LC هو الأبسط لإزالة التضمين. DSB-SC حل وسط بلا هدر طاقة الحامل.</p>
+  </div>
+
+  <div class="mt-10 grid md:grid-cols-3 gap-5">
+    <div class="glass rounded-2xl p-6 border-r-4 border-sky-400">
+      <h4 class="font-bold text-sky-300 mb-2">المبدأ 1 — ثبات طاقة هيلبرت</h4>
+      <div class="math-box text-sm my-2">$\overline{\hat f^2(t)} = \overline{f^2(t)}$</div>
+      <p class="text-sm text-slate-400">الإزاحة الطورية 90° لا تُغيّر طاقة الإشارة، ما يُتيح مباشرة صيغة $P_{SSB}=A^2P_f$.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 border-r-4 border-fuchsia-400">
+      <h4 class="font-bold text-fuchsia-300 mb-2">المبدأ 2 — قاعدة عدّ المركبات الطيفية</h4>
+      <p class="text-sm text-slate-400">SSB → مركبة تردد واحدة لكل نغمة؛ DSB-SC → مركبتان؛ DSB-LC → ثلاث مركبات. عدّ الخطوط الطيفية يصنّف نوع التضمين فوراً.</p>
+    </div>
+    <div class="glass rounded-2xl p-6 border-r-4 border-amber-400">
+      <h4 class="font-bold text-amber-300 mb-2">المبدأ 3 — مبدأ طبقات FDM</h4>
+      <p class="text-sm text-slate-400">حيز FDM هو حيز "الرسالة" بالنسبة للحامل الرئيسي. طبّق قاعدة الحيز الترددي الخاصة بالحامل الرئيسي للحصول على حيز الإرسال النهائي — احسب دائماً على مرحلتين.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 10: COMMAND CARD ============ -->
+<section id="command" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-3xl">⚡</span>
+    <h2 class="text-2xl sm:text-3xl font-black">بطاقة الأوامر — مراجعة الـ60 ثانية</h2>
+  </div>
+
+  <div class="rounded-3xl p-[2px] bg-gradient-to-l from-sky-500 via-fuchsia-500 to-amber-400">
+    <div class="rounded-3xl bg-[#05060a] p-6 sm:p-10">
+      <div class="grid lg:grid-cols-2 gap-8">
+
+        <div>
+          <h3 class="font-black text-lg text-sky-300 mb-4 flex items-center gap-2">🔑 القوانين الأساسية</h3>
+          <div class="space-y-2 text-sm math-box">
+            <p>$\varphi_{USB} = m(t)\cos\omega_c t - \hat m(t)\sin\omega_c t$ <span class="text-slate-500">(ناقص = علوي)</span></p>
+            <p>$\varphi_{LSB} = m(t)\cos\omega_c t + \hat m(t)\sin\omega_c t$ <span class="text-slate-500">(زائد = سفلي)</span></p>
+            <p>Hilbert: $\cos\to\sin,\ \sin\to-\cos$ <span class="text-slate-500">(يحافظ على الطاقة)</span></p>
+            <hr class="border-white/10 my-3">
+            <p>$P_{SSB} = A^2 P_f$</p>
+            <p>$P_{DSB} = \frac{A^2}{2} P_f$</p>
+            <p>$P_{AM} = \frac{A^2}{2}[1+m^2 P_f]$</p>
+            <p class="text-amber-300">⚠️ إن أُعطيت $P_c$: أوجد $A^2=2P_c$ أولاً</p>
+            <hr class="border-white/10 my-3">
+            <p>$BW_{SSB}=f_m \quad | \quad BW_{DSB}=2f_m \quad | \quad W<BW_{VSB}<2W$</p>
+            <p>$BW_{FDM} = n f_m + (\text{count})\cdot G$ <span class="text-slate-500">(العدد: n أو n−1)</span></p>
+            <p>$BW_{tr}$: $\times 2$ إن كان الحامل AM | $\times 1$ إن كان SSB | Carson إن كان FM</p>
+            <hr class="border-white/10 my-3">
+            <p>غلاف SSB-LC: $r=\sqrt{(A+f)^2+(\hat f)^2}$</p>
+            <p>خرج إزالة التضمين: $\frac12 f(t)$ [مثالي] | $\frac12[f\cos\theta+\hat f\sin\theta]$ [بخطأ طوري]</p>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-black text-lg text-fuchsia-300 mb-3 flex items-center gap-2">🏛️ المفاهيم الحاملة للبنيان</h3>
+            <ol class="list-decimal list-inside text-sm text-slate-300 space-y-1">
+              <li>تحويل هيلبرت (الطاقة، الإشارة، الطور)</li>
+              <li>صيغ الطاقة الثلاث ($A^2P_f$ ، $A^2P_f/2$ ، $\frac{A^2}{2}[1+m^2P_f]$)</li>
+              <li>حيز FDM على مرحلتين (FDM الداخلي أولاً، ثم الحامل الخارجي ×2)</li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-amber-300 mb-3 flex items-center gap-2">⚡ اختصارات القرار</h3>
+            <ul class="text-sm text-slate-300 space-y-1.5">
+              <li>"قدرة SSB" → $P=A^2P_f$ (وليس النصف)</li>
+              <li>"قدرة DSB" → $P=A^2P_f/2$</li>
+              <li>"أُعطي $P_c$" → استخرج $A^2=2P_c$ قبل أي صيغة</li>
+              <li>"FDM + حامل AM" → ×2 في النهاية (لا تنسَ أبداً)</li>
+              <li>"نطاق حماية أسفل الأول وبينهما" → n نطاق حماية إجمالاً</li>
+              <li>"غلاف SSB-LC" → $\sqrt{I^2+Q^2}$ وليس $A+f$</li>
+              <li>"VSB + تلفاز" → VSB للصورة، FM للصوت</li>
+              <li>"تحديد نوع التضمين" → عدّ الخطوط الترددية</li>
+              <li>"برهان إزالة التضمين" → الخرج = $\frac12 f(t)$ وليس $f(t)$</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-rose-300 mb-3 flex items-center gap-2">🥇 القواعد الذهبية</h3>
+            <ol class="list-decimal list-inside text-sm text-slate-300 space-y-1">
+              <li>لا تحسب حيز FDM النهائي أبداً دون التحقق من نوع الحامل الرئيسي — AM يُضاعفه.</li>
+              <li>حوّل دائماً $P_c \to A^2$ قبل صيغ الطاقة.</li>
+              <li>في غلاف SSB-LC: أدرج $\hat f(t)$ تحت الجذر.</li>
+              <li>USB: إشارة ناقص. LSB: إشارة زائد. لا تخلط بينهما أبداً.</li>
+              <li>$P_{SSB} = 2\times P_{DSB}$ (لنفس A و $P_f$ — دائماً)</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-center text-slate-500 text-xs mt-10">
+    مُعدّ لمادة هندسة الاتصالات — السنة الثالثة · Linear Modulation Part II: SSB, VSB & FDM
+  </p>
+</section>
+
+<footer class="border-t border-white/10 py-8 text-center text-slate-500 text-xs">
+  <a href="#top" class="hover:text-sky-300">⬆ العودة إلى الأعلى</a>
+</footer>
+
+<script>
+/* ================= DATA ================= */
+
+const concepts = [
+  {n:1, color:"sky", title:"التضمين أحادي الشق الجانبي (SSB)", def:"مخطط تضمين ينقل شقاً جانبياً واحداً فقط (علوي أو سفلي) من إشارة DSB-SC، ويُخمِد الآخر تماماً.", purpose:"يُنصّف الحيز الترددي مقارنة بـ DSB، ويُزيل الازدواجية الطيفية — لأن USB وLSB يحملان نفس المعلومة.", deps:"DSB-SC (محاضرة 5)، تحليل طيف فورييه، تحويل هيلبرت."},
+  {n:2, color:"fuchsia", title:"تحويل هيلبرت (مزيح طور 90°)", def:"العملية التي تُزيح كل مركبة ترددية بمقدار −90° بالضبط دون تغيير سعتها. يُرمز له بـ $\\hat m(t)$.", purpose:"ضروري لتطبيق طريقة الإزاحة الطورية في توليد SSB، ولاشتقاق تعابير SSB.", deps:"تحليل فورييه، تدوين الطور (Phasor).", facts:"$\\cos(\\omega t)\\to\\sin(\\omega t)$؛ $\\sin(\\omega t)\\to-\\cos(\\omega t)$؛ الطاقة محفوظة: $\\overline{\\hat f^2(t)}=\\overline{f^2(t)}=P_f$"},
+  {n:3, color:"amber", title:"تعابير USB و LSB", def:"الصيغ الزمنية الرياضية للشق الجانبي العلوي والسفلي لإشارة SSB.", purpose:"تُتيح كتابة وتحديد والتحقق من إشارة SSB تحليلياً.", deps:"تحويل هيلبرت، DSB-SC."},
+  {n:4, color:"rose", title:"طاقة SSB ($P_{SSB}$)", def:"متوسط الطاقة التي تُسلّمها إشارة SSB-SC.", purpose:"ضروري لموازنة الوصلة، حساب SNR، ومقارنات أنظمة التضمين.", deps:"تعابير USB/LSB، خاصية حفظ الطاقة لهيلبرت."},
+  {n:5, color:"emerald", title:"حيز SSB الترددي", def:"$BW_{SSB}=f_m$ (حيز إشارة الرسالة نفسه).", purpose:"يُحدّد فتحة الطيف التي تشغلها كل قناة SSB في نظام FDM.", deps:"مفهوم SSB."},
+  {n:6, color:"sky", title:"طرق توليد SSB", def:"طريقة المرشّح: توليد DSB-SC ثم تطبيق مرشّح تمرير نطاقي حاد للإبقاء على شق واحد. طريقة الإزاحة الطورية: تحويل هيلبرت + مُضمِّنان حاصل ضربيان + جامع.", purpose:"مساران عمليان للتطبيق بمفاضلات عتادية مختلفة.", deps:"توليد DSB-SC، تحويل هيلبرت."},
+  {n:7, color:"fuchsia", title:"إزالة تضمين SSB (الكشف التزامني)", def:"ضرب الإشارة المستقبَلة بـ $\\cos(\\omega_c t)$ المولّدة محلياً ← مرشح تمرير منخفض.", purpose:"يستعيد الرسالة؛ دقة الطور أمر حاسم.", deps:"تعابير SSB، متطابقات مثلثية، مفهوم LPF."},
+  {n:8, color:"amber", title:"SSB-LC (حامل كبير)", def:"إرسال SSB مع إعادة إضافة الحامل.", purpose:"يسمح بالكشف الغلافي عندما $m\\le1$، لكن الغلاف يتشوّه لاخطياً.", deps:"تعبير SSB، تعريف الغلاف، تحويل هيلبرت."},
+  {n:9, color:"rose", title:"غلاف SSB-LC", def:"$r(t)=\\sqrt{(A+f(t))^2+(\\hat f(t))^2}$ — لاخطي، بخلاف AM حيث $r(t)=A+m\\cdot f(t)$.", purpose:"يُبيّن سبب حاجة SSB-LC للكشف المتماسك عندما $m>1$.", deps:"تعبير SSB-LC، تحويل هيلبرت."},
+  {n:10, color:"emerald", title:"VSB (الشق الجانبي المتبقي)", def:"حل وسط يُرسِل شقاً جانبياً كاملاً بالإضافة إلى \"بقية\" صغيرة من الآخر.", purpose:"يحل مشكلة مركبة التيار المستمر/الترددات المنخفضة التي تجعل SSB مستحيلاً لإشارات الفيديو. مرشّح أسهل من SSB وأكفأ من DSB.", deps:"مفهوم SSB، تصميم المرشحات.", extra:"قاعدة الحيز: $W<BW_{VSB}<2W$. إن كانت البقية 25% من الشق الآخر: $BW_{VSB}=1.25W$."},
+  {n:11, color:"sky", title:"FDM (تعدد الإرسال بتقسيم التردد)", def:"تقنية تتشارك فيها إشارات متعددة نفس قناة الإرسال بشغل نطاقات ترددية غير متداخلة.", purpose:"يُعظّم استغلال الطيف — العمود الفقري لشبكة الهاتف التجارية.", deps:"SSB (للكفاءة)، التضمين، مفهوم نطاق الحماية."},
+  {n:12, color:"fuchsia", title:"نطاق الحماية (Guard Band)", def:"فجوة ترددية فارغة بين قنوات FDM لمنع التداخل بين القنوات.", purpose:"يوفر هامش فصل للمرشحات غير المثالية عملياً.", deps:"مفهوم FDM."},
+];
+
+const colorMap = {
+  sky:{border:"border-sky-500/30", text:"text-sky-300", bg:"bg-sky-500/10", ring:"ring-sky-400"},
+  fuchsia:{border:"border-fuchsia-500/30", text:"text-fuchsia-300", bg:"bg-fuchsia-500/10", ring:"ring-fuchsia-400"},
+  amber:{border:"border-amber-500/30", text:"text-amber-300", bg:"bg-amber-500/10", ring:"ring-amber-400"},
+  rose:{border:"border-rose-500/30", text:"text-rose-300", bg:"bg-rose-500/10", ring:"ring-rose-400"},
+  emerald:{border:"border-emerald-500/30", text:"text-emerald-300", bg:"bg-emerald-500/10", ring:"ring-emerald-400"},
+};
+
+const conceptGrid = document.getElementById('concept-grid');
+concepts.forEach(c => {
+  const cm = colorMap[c.color];
+  const el = document.createElement('div');
+  el.className = `glass rounded-2xl p-5 card-glow border-t-4 ${cm.border}`;
+  el.innerHTML = `
+    <div class="flex items-center gap-2 mb-2">
+      <span class="badge text-[10px] font-bold ${cm.bg} ${cm.text} rounded-full px-2 py-0.5">#${c.n}</span>
+      <h4 class="font-bold ${cm.text}">${c.title}</h4>
+    </div>
+    <p class="text-xs text-slate-400 mb-2"><b class="text-slate-300">التعريف:</b> ${c.def}</p>
+    <p class="text-xs text-slate-400 mb-2"><b class="text-slate-300">الغرض الهندسي:</b> ${c.purpose}</p>
+    <p class="text-xs text-slate-500"><b class="text-slate-400">يعتمد على:</b> ${c.deps}</p>
+    ${c.facts ? `<p class="text-xs text-slate-400 mt-2 math-box border-t border-white/10 pt-2"><b class="text-slate-300">حقائق أساسية:</b> ${c.facts}</p>` : ''}
+    ${c.extra ? `<p class="text-xs text-slate-400 mt-2 math-box border-t border-white/10 pt-2">${c.extra}</p>` : ''}
+  `;
+  conceptGrid.appendChild(el);
+});
+
+/* ---------------- FORMULAS ---------------- */
+const formulas = [
+  {n:1, color:"sky", title:"USB — تعبير الشق الجانبي العلوي", eq:"\\varphi_{USB}(t) = m(t)\\cos(\\omega_c t) - \\hat m(t)\\sin(\\omega_c t)",
+   english:"يجمع الشق الجانبي العلوي الحاصل الضربي المتوافق الطور والحاصل الضربي المتعامد بين الرسالة ونسختها المزاحة 90° مع الحامل، بإشارة ناقص لـ USB.",
+   vars:"$m(t)$ = إشارة الرسالة، $\\hat m(t)$ = تحويل هيلبرت لـ $m(t)$، $\\omega_c$ = التردد الزاوي للحامل (rad/s)",
+   born:"عند فرد $\\cos((\\omega_c+\\omega_m)t)$ باستخدام قاعدة جمع الزوايا، ينقسم بالضبط إلى هذين الحدّين — وهذا هو USB في المجال الزمني.",
+   deploy:"عند الطلب بكتابة أو التحقق من أو توليد التعبير الرياضي لإشارة SSB. مطلوب أيضاً لأسئلة الغلاف أو إزالة التضمين.",
+   danger:"الخلط بين إشارة USB و LSB. ناقص = USB. حيلة للتذكر: USB يذهب لأعلى (+ωm)، إشارة ناقص.",
+   related:"$\\varphi_{LSB} = m(t)\\cos(\\omega_c t) + \\hat m(t)\\sin(\\omega_c t)$"},
+
+  {n:2, color:"fuchsia", title:"LSB — تعبير الشق الجانبي السفلي", eq:"\\varphi_{LSB}(t) = m(t)\\cos(\\omega_c t) + \\hat m(t)\\sin(\\omega_c t)",
+   english:"نفس بنية USB لكن بإشارة موجب — انقلاب إشارة واحد يختار الشق الجانبي الآخر.",
+   vars:"نفس متغيرات الصيغة 1",
+   born:"فرد $\\cos((\\omega_c-\\omega_m)t)$ باستخدام قاعدة جمع الزوايا يُعطي بنية الجمع (موجب).",
+   deploy:"نفس الصيغة 1، لكن لحالة LSB.",
+   danger:"موجب = LSB. الطلاب يقلبون زوج الإشارات.",
+   related:"الصيغة 1 (USB). مجموع USB + LSB = DSB-SC."},
+
+  {n:3, color:"amber", title:"متوسط طاقة SSB-SC", eq:"P_{SSB} = A^2 \\times P_f \\qquad P_f = \\overline{f^2(t)}",
+   english:"طاقة SSB تساوي مربع سعة الحامل مضروباً في متوسط طاقة إشارة الرسالة.",
+   vars:"$A$ = سعة الحامل (V)، $P_f=\\overline{f^2(t)}$ = متوسط طاقة الرسالة (W بافتراض $R=1\\Omega$)، لأجل $m(t)=A_m\\cos(\\omega t)$: $P_f=A_m^2/2$",
+   born:"$P_{SSB}=\\frac{A^2}{2}P_f+\\frac{A^2}{2}P_{\\hat f}$. وبما أن هيلبرت يحفظ الطاقة: $P_{\\hat f}=P_f$، إذن $P_{SSB}=A^2\\cdot P_f$ — بلا تنصيف؛ الحدّان يُسهمان بالتساوي ويُجمعان.",
+   deploy:"عند الطلب بطاقة SSB-SC. يُعطى: سعة الحامل A (أو طاقة الحامل $P_c=A^2/2$)، وإشارة الرسالة f(t) أو طاقتها $P_f$.",
+   danger:"⚠️ إن أُعطيت $P_c$ (طاقة الحامل)، استخرج $A^2$ أولاً: $P_c=A^2/2\\to A^2=2P_c$. ثم $P_{SSB}=A^2P_f=2P_cP_f$. لا تستخدم $P_{SSB}=P_c\\cdot P_f$ (ناقصة معامل 2). أيضاً: $P_{SSB}\\ne$ طاقة DSB. $P_{SSB}=2\\times P_{DSB}$.",
+   related:"الصيغة 4 (DSB-SC)، الصيغة 5 (AM)"},
+
+  {n:4, color:"rose", title:"متوسط طاقة DSB-SC", eq:"P_{DSB} = \\frac{A^2}{2} \\times P_f",
+   english:"طاقة DSB-SC نصف طاقة SSB-SC — لأنها تحتوي على حدّ واحد فقط (حاصل ضرب واحد) بدلاً من اثنين.",
+   vars:"$A$ = سعة الحامل؛ $P_f$ = متوسط طاقة الرسالة",
+   born:"$\\varphi_{DSB}(t)=A\\cdot f(t)\\cdot\\cos(\\omega_c t)$. متوسط $\\cos^2(\\omega_c t)=1/2$. ومن ثم $P_{DSB}=A^2P_f/2$.",
+   deploy:"عند الطلب بطاقة DSB-SC في مسألة مقارنة.",
+   danger:"$P_{DSB}=\\frac12\\times P_{SSB}$. الطلاب ينسون هذه النسبة ويُسوّون بينهما.",
+   related:"الصيغة 3 (SSB)، الصيغة 5 (AM)"},
+
+  {n:5, color:"emerald", title:"متوسط طاقة DSB-LC (AM)", eq:"P_{AM} = \\frac{A^2}{2} \\times \\left[1 + m^2 \\times P_f\\right]",
+   english:"طاقة AM تساوي طاقة الحامل مضروبة في قوس يكبر مع دليل التضمين m وطاقة الرسالة. \"1\" داخل القوس هو إسهام الحامل؛ \"$m^2P_f$\" هو إسهام الشقين الجانبيين.",
+   vars:"$A$=سعة الحامل، $m$=دليل التضمين ($0\\le m\\le1$)، $P_f$=متوسط طاقة الرسالة المُطبّعة. لنغمة واحدة: $P_f=A_m^2/2$ (غالباً = 0.5 عندما تكون f(t) مطبّعة بذروة = 1)",
+   born:"$\\varphi_{AM}(t)=A[1+m\\cdot f(t)]\\cos(\\omega_c t)$. فرد واحسب متوسط الطاقة. حد الجداء المتقاطع f(t) يؤول متوسطه إلى صفر، ويبقى شكل $[1+m^2P_f]$.",
+   deploy:"عند رؤية \"AM\"، \"دليل التضمين m=\"، وطلب حساب الطاقة.",
+   danger:"⚠️ إن أُعطي $A^2$ و $P_c=A^2/2$، تذكّر $A^2=2P_c$. إن كانت الرسالة نغمة واحدة جيب تمام بسعة B، فالتعبير هو $\\varphi=A[1+mB\\cos(\\omega_m t)]\\cos(\\omega_c t)$ و $P_f=B^2/2$. لا تُعوّض $P_f$ خاطئة.",
+   related:"الصيغة 4 — عند $m=0$: $P_{AM}=A^2/2$ = الحامل فقط. الصيغة 3 — دائماً: $P_{AM}>P_{DSB}$."},
+
+  {n:6, color:"sky", title:"قواعد حيز SSB و DSB الترددي", eq:"BW_{SSB} = f_m \\qquad BW_{DSB} = 2f_m \\qquad f_m < BW_{VSB} < 2f_m",
+   english:"يشغل SSB بالضبط حيز الرسالة الترددي. يشغل DSB ضعف ذلك. VSB يقع بينهما.",
+   vars:"$f_m$ = أعلى تردد في الرسالة (Hz)",
+   born:"طيف SSB يحتوي نبضة واحدة عند $f_c\\pm f_m$. الامتداد = 0. لنطاق: $BW=f_m$ (شق واحد).",
+   deploy:"أي سؤال عن الحيز الترددي لقناة مفردة. أي مسألة FDM تبدأ بهذا.",
+   danger:"لا تستخدم أبداً $2f_m$ لـ SSB. هذا هو الخطأ رقم 1 في مسائل FDM.",
+   related:"الصيغتان 7 و8 (حيز FDM)"},
+
+  {n:7, color:"fuchsia", title:"حيز FDM الترددي (مع تعدد إرسال SSB)", eq:"BW_{FDM} = n \\times f_m \\;\\; (\\text{بلا نطاق حماية}) \\\\ BW_{FDM} = n \\times f_m + n \\times G \\;\\; (\\text{مع نطاق حماية})",
+   english:"حيز إشارة FDM المركّبة = مجموع أحياز جميع القنوات الفردية بالإضافة إلى جميع نطاقات الحماية.",
+   vars:"$n$ = عدد القنوات، $f_m$ = حيز القناة الفردية (Hz)، $G$ = نطاق الحماية لكل قناة (Hz)",
+   born:"رصّ n قناة SSB جنباً إلى جنب. كل قناة تشغل $f_m$ Hz. يُضاف نطاق حماية G لكل خانة (بما فيها أسفل القناة الأولى إن ذُكر ذلك).",
+   deploy:"عند رؤية \"FDM\"، \"تعدد إرسال SSB-SC\"، \"n إشارة\"، \"نطاق حماية بين القنوات\".",
+   danger:"⚠️ عدّ نطاقات الحماية. تُخبرك المسألة: إن كانت \"بين القنوات وأسفل الأولى\" = n نطاق حماية. إن كانت \"بين القنوات فقط\" = (n−1). اقرأ المسألة بعناية.",
+   related:"الصيغة 8 (حيز الإرسال النهائي)"},
+
+  {n:8, color:"amber", title:"حيز إرسال FDM النهائي", eq:"\\text{حامل رئيسي AM/DSB:}\\; BW_{tr}=2\\times BW_{FDM} \\\\ \\text{حامل رئيسي SSB:}\\; BW_{tr}=BW_{FDM} \\\\ \\text{حامل رئيسي FM:}\\; BW_{tr}=2(\\Delta f + BW_{FDM})",
+   english:"إشارة FDM المركّبة هي \"الرسالة\" بالنسبة للحامل الرئيسي. مخطط تضمين الحامل الرئيسي نفسه يُحدّد حيز الإرسال النهائي على الهواء.",
+   vars:"$BW_{FDM}$ = حيز FDM المركّب (Hz)، $\\Delta f$ = انحراف FM الأقصى (Hz)",
+   born:"AM يُنتج شقين جانبيين ← يُضاعف الحيز. SSB يُنتج شقاً واحداً ← يحافظ على الحيز.",
+   deploy:"مسألة FDM تُعطي نوع الحامل الرئيسي وتطلب الحيز \"النهائي\" أو \"الإرسالي\".",
+   danger:"⚠️ معظم الطلاب ينسون هذه الخطوة. يُعطون $BW_{FDM}$ كإجابة نهائية وينسون معامل 2 عندما يكون الحامل الرئيسي AM. الكلفة: كامل الدرجة.",
+   related:"الصيغة 7 (تُحسب حيز FDM أولاً)"},
+
+  {n:9, color:"rose", title:"غلاف SSB-LC", eq:"r(t) = \\sqrt{(A + f(t))^2 + (\\hat f(t))^2}",
+   english:"غلاف SSB-LC هو مقدار الإشارة الأساسية المركّبة — دالة لاخطية للرسالة، بخلاف AM.",
+   vars:"$A$ = سعة الحامل، $f(t)$ = إشارة الرسالة، $\\hat f(t)$ = تحويل هيلبرت لـ f(t)",
+   born:"لـ SSB-LC كلا المركبتين $I(t)=A+f(t)$ و $Q(t)=\\mp\\hat f(t)$. الغلاف = $\\sqrt{I^2+Q^2}$.",
+   deploy:"عند الطلب بإيجاد أو رسم غلاف إشارة SSB-LC.",
+   danger:"استخدام $r(t)=A+f(t)$ لـ SSB-LC خاطئ. تلك الصيغة لـ DSB-LC فقط. يجب تضمين حد قناة Q الخاص بهيلبرت لأجل SSB-LC.",
+   related:"تحويل هيلبرت (منطق الصيغة 2)؛ غلاف DSB-LC = $A+m\\cdot f(t)$ للمقارنة."},
+
+  {n:10, color:"emerald", title:"خرج إزالة تضمين SSB التزامنية", eq:"e_o(t) = \\frac12 f(t) \\;\\; [\\text{بلا خطأ طوري}] \\\\ e_o(t) = \\frac12[f(t)\\cos\\theta + \\hat f(t)\\sin\\theta] \\;\\; [\\text{مع خطأ طوري}]",
+   english:"الكشف التزامني المثالي يستعيد الرسالة بنصف السعة. الخطأ الطوري يُضيف مركبة هيلبرت مُشوِّهة إلى الخرج.",
+   vars:"$\\theta$ = الخطأ الطوري للمذبذب المحلي (rad)، $f(t)$ = الرسالة الأصلية، $\\hat f(t)$ = تحويل هيلبرت لها",
+   born:"اضرب USB في $\\cos(\\omega_c t+\\theta)$، فرد باستخدام المتطابقات المثلثية، طبّق LPF لإزالة حدود $2\\omega_c$.",
+   deploy:"عند الطلب بإثبات عمل إزالة تضمين SSB، أو السؤال عن تأثيرات الخطأ الطوري.",
+   danger:"نسيان معامل (1/2). الخرج هو $\\frac12 f(t)$ وليس $f(t)$. عند $\\theta=90°$: الخرج = $\\frac12\\hat f(t)$ — إشارة خاطئة تماماً.",
+   related:"متطابقات مثلثية: $\\cos^2x=\\frac12(1+\\cos2x)$؛ $\\sin x\\cos x=\\frac12\\sin2x$"},
+];
+
+const formulaGrid = document.getElementById('formula-grid');
+formulas.forEach(f => {
+  const cm = colorMap[f.color];
+  const el = document.createElement('div');
+  el.className = `glass rounded-2xl overflow-hidden card-glow border ${cm.border}`;
+  el.innerHTML = `
+    <div class="flex items-center gap-3 px-6 py-4 ${cm.bg} border-b ${cm.border}">
+      <span class="badge text-xs font-bold ${cm.text} border ${cm.border} rounded-full px-3 py-1">FORMULA ${f.n}</span>
+      <h4 class="font-black ${cm.text}">${f.title}</h4>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="math-box text-lg overflow-x-auto py-2">$$${f.eq}$$</div>
+      <p class="text-sm text-slate-400"><b class="text-slate-200">بالكلمات:</b> ${f.english}</p>
+      <p class="text-sm text-slate-400"><b class="text-slate-200">المتغيرات:</b> ${f.vars}</p>
+      <p class="text-sm text-slate-400"><b class="text-slate-200">من أين أتت:</b> ${f.born}</p>
+      <p class="text-sm text-slate-400"><b class="text-slate-200">متى تُستخدم:</b> ${f.deploy}</p>
+      <div class="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3 text-sm text-rose-200">
+        <b>⚠️ منطقة الخطر:</b> ${f.danger}
+      </div>
+      <p class="text-xs text-slate-500"><b class="text-slate-400">مرتبط بـ:</b> ${f.related}</p>
+    </div>
+  `;
+  formulaGrid.appendChild(el);
+});
+
+/* ---------------- ARCHETYPES ---------------- */
+const archetypes = [
+  {n:1, color:"sky", title:"حساب حيز FDM الترددي",
+   sig:"\"نظام FDM\"، \"n إشارة/قناة\"، \"محدودة الحيز عند $f_m$\"، اختيارياً \"نطاق حماية G\"، اختيارياً \"الحامل الرئيسي = AM / SSB / FM\"، يطلب \"أقل حيز\" أو \"الحيز الإجمالي\"",
+   goal:"إيجاد $BW_{FDM}$ و/أو حيز الإرسال النهائي",
+   algo:["حدّد نوع تعدد الإرسال: SSB أو DSB لكل قناة. SSB → $f_m$ للقناة؛ DSB → $2f_m$ للقناة.",
+         "عدّ نطاقات الحماية. اقرأ المسألة: \"بين كل قناتين وأسفل الأولى\" → n نطاق. \"بين القنوات فقط\" → (n−1) نطاق.",
+         "$BW_{FDM}=n\\times(\\text{حيز القناة})+(\\text{عدد نطاقات الحماية})\\times G$",
+         "حدّد نوع الحامل الرئيسي: AM/DSB → $BW_{tr}=2\\times BW_{FDM}$؛ SSB → $BW_{tr}=BW_{FDM}$؛ FM → $BW_{tr}=2(\\Delta f+BW_{FDM})$"],
+   twists:["نطاق حماية أسفل الأول وبين القنوات → n نطاق إجمالاً (احذر: معظمهم يظن n−1)",
+           "الحامل الرئيسي FM وليس AM → استخدم قاعدة كارسون: $BW=2(\\Delta f+BW_{FDM})$",
+           "تعدد إرسال DSB (وليس SSB) → كل قناة تشغل $2f_m$ وليس $f_m$"]},
+
+  {n:2, color:"fuchsia", title:"مقارنة طاقة SSB/DSB/AM",
+   sig:"إشارة رسالة f(t) + سعة حامل A أو طاقة حامل $P_c$ مُعطاة. يُطلب الطاقة و/أو الحيز لـ SSB-SC وDSB-SC و/أو AM لنفس الرسالة. غالباً \"دليل تضمين m=\" مُعطى لـ AM.",
+   goal:"حساب الطاقة والحيز لكل مخطط ومقارنتها عددياً",
+   algo:["استخرج A. إن أُعطي $P_c$: $A^2=2P_c$. إن أُعطي A مباشرة: استخدمه كما هو.",
+         "احسب $P_f$ = متوسط طاقة الرسالة. لنغمة واحدة $m(t)=B\\cos(\\omega t)$: $P_f=B^2/2$. رسالة مطبّعة (ذروة=1): $P_f=1/2$. معطاة صراحةً: استخدم تلك القيمة.",
+         "طبّق الصيغ: $P_{SSB}=A^2P_f$، $P_{DSB}=(A^2/2)P_f$، $P_{AM}=(A^2/2)[1+m^2P_f]$",
+         "الأحياز: $BW_{SSB}=f_m$، $BW_{DSB}=BW_{AM}=2f_m$"],
+   twists:["رسالتان جيبيتان بدلاً من واحدة → $P_f=A_1^2/2+A_2^2/2$ (الطاقات تُجمع للإشارات غير المترابطة)",
+           "يُعطى الحيز ويُطلب الرجوع لـ $f_m$ → $BW_{SSB}=f_m\\Rightarrow f_m=BW$ مباشرة",
+           "يُسأل عن \"كفاءة\" AM → $\\eta=\\dfrac{m^2P_f}{1+m^2P_f}$"]},
+
+  {n:3, color:"amber", title:"غلاف SSB-LC",
+   sig:"\"غلاف\"، \"حدّد r(t)\"، مقارنة بين AM/DSB-LC و SSB-LC لنفس f(t). غالباً $f(t)=A_m\\cos(\\omega_m t)$ كنغمة واحدة.",
+   goal:"إيجاد r(t) لـ DSB-LC وSSB-LC ومقارنة المديات (الأقصى/الأدنى) والأشكال",
+   algo:["غلاف DSB-LC (AM): $r(t)=A+m\\cdot f(t)$. لنغمة واحدة: $r(t)=A+mA_m\\cos(\\omega_m t)$ → الأقصى=$A+mA_m$؛ الأدنى=$A-mA_m$",
+         "إشارة SSB-LC: $\\varphi_{SSB\\text{-}LC}=[A+f(t)]\\cos(\\omega_c t)\\mp\\hat f(t)\\sin(\\omega_c t)$",
+         "حدّد تحويل هيلبرت: $f(t)=\\cos(\\omega_m t)\\to\\hat f(t)=\\sin(\\omega_m t)$",
+         "احسب غلاف SSB-LC: $r(t)=\\sqrt{(A+f(t))^2+(\\hat f(t))^2}$",
+         "فرد وبسّط باستخدام $\\cos^2+\\sin^2=1$ وقدّم النتيجة"],
+   twists:["$A=1$ (حامل مطبّع) → يُبسّط الجبر، انتبه للتعويض",
+           "يُسأل \"هل يعمل الكاشف الغلافي؟\" → نعم إن $m\\le1$ وكلا الأقصى/الأدنى للغلاف $\\ge0$",
+           "يُسأل لماذا يختلف غلاف SSB-LC عن AM → SSB-LC يملك مركبة Q إضافية $\\hat f(t)$ تُشوّه الغلاف؛ غلاف AM = شكل الرسالة؛ SSB لا"]},
+
+  {n:4, color:"rose", title:"تحديد نوع التضمين",
+   sig:"يُعطى تعبير زمني أو طيف لإشارة مُضمَّنة. يُطلب تحديد النوع (SSB، DSB-SC، DSB-LC، حامل فقط).",
+   goal:"تصنيف الإشارة وتبرير ذلك",
+   algo:["فرد التعبير باستخدام المتطابقات المثلثية.",
+         "عدّ عدد المركبات الترددية المميزة: تردد واحد = SSB (أو حامل غير مُضمَّن)؛ تردّدان = DSB-SC؛ 3 ترددات = DSB-LC (AM)",
+         "تحقق من وجود الحامل: مركبة عند $f_c$ موجودة؟ → LC (حامل كبير). لا مركبة عند $f_c$؟ → SC (حامل مُخمَد)",
+         "أي شق جانبي؟ إن كان فقط $f_c+f_m$: USB. إن كان فقط $f_c-f_m$: LSB"],
+   table:[["m(t)·cos(ωc·t)","DSB-SC"],["cos(ωc·t)","حامل فقط"],["cos(2π(fc+fm)t)","SSB-SC USB"],["cos(2π(fc-fm)t)","SSB-SC LSB"],["[1+m·f(t)]·cos(ωc·t)","DSB-LC (AM)"],["m(t)cos(ωct) − m̂(t)sin(ωct)","SSB-SC USB (عام)"]],
+   twists:["تعبير معقّد يحتاج فرداً أولاً → افرد دائماً بجداء-إلى-مجموع قبل التصنيف",
+           "يُعطى الطيف (وليس المجال الزمني) → عدّ الخطوط الطيفية حول الحامل",
+           "\"أي تعبير لا يمثّل SSB؟\" → ابحث عن التعبير الذي يحمل ترددين على جانب واحد"]},
+
+  {n:5, color:"sky", title:"تصميم ترددات الحامل في FDM",
+   sig:"\"اختر ترددات الحامل\"، \"صمّم نظام FDM\"، \"أعد تخصيص الترددات\"، يُعطى نطاق هدف [$f_{low}$ إلى $f_{high}$]",
+   goal:"اختيار n تردد حامل بحيث لا تتداخل القنوات",
+   algo:["الحالة A — تعدد إرسال DSB: حيز القناة = $2f_m$. الحامل في مركز كل خانة. $f_{c1}=f_{start}+f_m$، $f_{c2}=f_{c1}+2f_m$، وهكذا.",
+         "الحالة B — تعدد إرسال SSB-USB: حيز القناة = $f_m$. الحامل عند الحافة السفلى لكل خانة. $f_{c1}=f_{start}$، $f_{c2}=f_{start}+f_m$، وهكذا.",
+         "الحالة C — تعدد إرسال SSB-LSB: حيز القناة = $f_m$. الحامل عند الحافة العليا لكل خانة. $f_{c1}=f_{start}+f_m$، $f_{c2}=f_{start}+2f_m$، وهكذا."],
+   twists:["\"تقليل الحيز للنصف باستخدام SSB\" مقارنة → أظهر DSB ثم SSB؛ يتقلص تباعد الحوامل للنصف",
+           "نطاقات حماية + اختيار الحامل معاً → كل خانة = $f_m+G$؛ في المركز أو الحافة تبعاً لذلك",
+           "النظام يستخدم LSB لا USB → الحامل عند الحافة العليا للخانة، وليس السفلى"]},
+
+  {n:6, color:"fuchsia", title:"برهان إزالة تضمين SSB",
+   sig:"\"أثبت أن الكشف التزامني يستعيد f(t)\"، أو \"أظهر أن خرج مزيل التضمين يتناسب مع الرسالة\"",
+   goal:"إظهار جبرياً أن خرج LPF = $(1/2)f(t)$",
+   algo:["اكتب $\\varphi_{SSB}=f(t)\\cos(\\omega_c t)-\\hat f(t)\\sin(\\omega_c t)$ [USB]",
+         "اضرب بالمذبذب المحلي: $\\cos(\\omega_c t)$؛ $y(t)=\\varphi_{SSB}\\times\\cos(\\omega_c t)$",
+         "افرد كل حد: $f(t)\\cos^2(\\omega_c t)=\\frac{f(t)}{2}[1+\\cos(2\\omega_c t)]$، و $\\hat f(t)\\sin(\\omega_c t)\\cos(\\omega_c t)=\\frac{\\hat f(t)}{2}\\sin(2\\omega_c t)$",
+         "اجمع الحدود: $y(t)=\\frac12 f(t)+[\\text{حدود عند } 2\\omega_c]$",
+         "طبّق LPF → يُزيل حدود $2\\omega_c$ → الخرج = $\\frac12 f(t)$"],
+   twists:["$\\theta=90°$. ما الخرج؟ → $\\frac12\\hat f(t)$ — تحويل هيلبرت للأصل. خاطئ تماماً.",
+           "يُطلب برهان إزالة تضمين LSB → نفس الخطوات؛ تختلف إشارة حد هيلبرت، لكن النتيجة تبقى $\\frac12 f(t)$ (فقط مركبة هيلبرت المعاكسة، التي تزول أيضاً عبر LPF)"]},
+
+  {n:7, color:"amber", title:"حيز VSB وتطبيقاته",
+   sig:"\"VSB\"، \"الشق الجانبي المتبقي\"، \"بث تلفزيوني\"، \"لماذا لا نستخدم SSB للفيديو؟\"، مقارنة حيز DSB وVSB وSSB لإشارة عريضة النطاق",
+   goal:"حساب حيز VSB أو تبرير اختياره لتطبيق معين",
+   algo:["حدّد حيز الرسالة = W.",
+         "حدّد كسر البقية (مُعطى في المسألة).",
+         "$BW_{VSB}=W+(\\text{كسر البقية})\\times W$، مثال: بقية 25% → $BW_{VSB}=1.25W$",
+         "للمقارنة: $BW_{DSB}=2W$؛ $BW_{SSB}=W$؛ $BW_{VSB}=1.25W$"],
+   twists:["نسبة البقية ليست 25% بل 10% → $BW_{VSB}=W+0.10W=1.10W$",
+           "\"لماذا لا يستطيع SSB التعامل مع الفيديو؟\" → مرشّح SSB الحاد يقطع المركبات منخفضة التردد. سطوع الفيديو يحتاج $f=0$ (تيار مستمر) للبقاء"]},
+];
+
+const archGrid = document.getElementById('archetype-list');
+archetypes.forEach(a => {
+  const cm = colorMap[a.color];
+  const el = document.createElement('details');
+  el.className = `glass rounded-2xl overflow-hidden group border ${cm.border}`;
+  let tableHtml = '';
+  if (a.table) {
+    tableHtml = `<div class="overflow-x-auto mt-3"><table class="w-full text-xs min-w-[420px]"><thead><tr class="text-slate-400 border-b border-white/10"><th class="p-2 text-right">التعبير</th><th class="p-2 text-right">النوع</th></tr></thead><tbody class="divide-y divide-white/5 text-slate-300 font-mono">${a.table.map(r=>`<tr><td class="p-2" dir="ltr">${r[0]}</td><td class="p-2 font-arabic">${r[1]}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  el.innerHTML = `
+    <summary class="flex items-center justify-between gap-3 px-6 py-4 ${cm.bg}">
+      <div class="flex items-center gap-3">
+        <span class="badge text-xs font-bold ${cm.text} border ${cm.border} rounded-full px-3 py-1">النمط ${a.n}</span>
+        <h4 class="font-black ${cm.text} text-sm sm:text-base">${a.title}</h4>
+      </div>
+      <span class="chev ${cm.text}">◀</span>
+    </summary>
+    <div class="p-6 space-y-4 border-t ${cm.border}">
+      <p class="text-sm text-slate-400"><b class="text-slate-200">التوقيع (متى تعرفه):</b> ${a.sig}</p>
+      <p class="text-sm text-slate-400"><b class="text-slate-200">الهدف:</b> ${a.goal}</p>
+      <div>
+        <p class="text-sm font-bold text-slate-200 mb-2">الخوارزمية الرئيسية:</p>
+        <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-400">
+          ${a.algo.map(s=>`<li class="math-inline" style="direction:rtl">${s}</li>`).join('')}
+        </ol>
+      </div>
+      ${tableHtml}
+      <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-sm text-amber-200">
+        <b>🎯 التفافات الممتحن (Examiner Twists):</b>
+        <ul class="list-disc list-inside mt-1 space-y-1">${a.twists.map(t=>`<li>${t}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `;
+  archGrid.appendChild(el);
+});
+
+const archIndex = [
+  [1,"حيز FDM","FDM، n إشارة، نطاق حماية، حيز الإرسال"],
+  [2,"مقارنة الطاقة","طاقة SSB/DSB/AM، مقارنة تضمين، Pc مُعطى"],
+  [3,"غلاف SSB-LC","الغلاف، r(t)، SSB-LC مقابل AM، رسم الغلاف"],
+  [4,"تحديد النوع","أي تعبير يمثّل، صنّف، حدّد نوع التضمين"],
+  [5,"تصميم حامل FDM","اختر ترددات الحامل، صمّم FDM، النطاق الهدف"],
+  [6,"برهان إزالة التضمين","أثبت، أظهر الخرج، الكشف التزامني، LPF"],
+  [7,"حيز VSB وتطبيقاته","VSB، تلفاز، فيديو، الشق المتبقي، لماذا لا SSB؟"],
+];
+document.getElementById('archetype-index-body').innerHTML = archIndex.map(r=>`
+  <tr><td class="p-3 font-bold text-sky-300">${r[0]}</td><td class="p-3">${r[1]}</td><td class="p-3 text-slate-400">${r[2]}</td></tr>
+`).join('');
+
+/* ---------------- DECISION ENGINE ---------------- */
+const decisions = [
+  {icon:"📏", color:"sky", q:"إن كان السؤال عن \"الحيز الترددي\" فقط", rows:[
+    "قناة مفردة؟ ← $BW_{SSB}=f_m$؛ $BW_{DSB}=2f_m$",
+    "نظام FDM؟ ← اذهب للنمط 1",
+    "VSB؟ ← $BW_{VSB}=W+(\\text{كسر البقية})\\times W$"]},
+  {icon:"⚡", color:"fuchsia", q:"إن كان السؤال عن \"الطاقة\"", rows:[
+    "أُعطيت A (السعة مباشرة)؟ ← استخدم A مباشرة في الصيغ",
+    "أُعطيت $P_c$ (طاقة الحامل)؟ ← ⚠️ استخرج $A^2=2P_c$ أولاً",
+    "SSB-SC ← $P=A^2P_f$ (اذهب للنمط 2، F3)",
+    "DSB-SC ← $P=(A^2/2)P_f$ (F4)",
+    "AM/DSB-LC ← $P=(A^2/2)[1+m^2P_f]$ (F5)"]},
+  {icon:"⚖️", color:"amber", q:"إن كان السؤال \"الطاقة والحيز\" معاً", rows:["اذهب للنمط 2 (جدول المقارنة الكامل)"]},
+  {icon:"🌊", color:"rose", q:"إن كان السؤال عن \"الغلاف\" أو r(t)", rows:[
+    "DSB-LC (AM)؟ ← $r(t)=A+m\\cdot f(t)$. انتهى.",
+    "SSB-LC؟ ← $r(t)=\\sqrt{(A+f(t))^2+(\\hat f(t))^2}$ (النمط 3)"]},
+  {icon:"🔎", color:"emerald", q:"إن كان السؤال \"صنّف / حدّد / أي تعبير\"", rows:["عدّ الترددات بعد الفرد. اذهب للنمط 4"]},
+  {icon:"📡", color:"sky", q:"إن كان \"FDM\" + \"اختر ترددات الحامل\"", rows:[
+    "اذهب للنمط 5",
+    "⚠️ تحقق: DSB ← الحامل في المركز؛ SSB-USB ← الحامل عند الحافة"]},
+  {icon:"🧮", color:"fuchsia", q:"إن كان \"أثبت إزالة التضمين\" أو \"الكشف التزامني\"", rows:[
+    "اذهب للنمط 6",
+    "⚠️ ضمّن دائماً معامل (1/2) في الخرج النهائي"]},
+  {icon:"📺", color:"amber", q:"إن كان \"VSB\" أو \"إرسال تلفزيوني\"", rows:[
+    "اذهب للنمط 7",
+    "⚠️ التلفاز: الصورة=VSB، الصوت=FM (وليس SSB)"]},
+  {icon:"🏁", color:"rose", q:"إن كان FDM + \"نهائي\" أو \"حيز الإرسال\"", rows:[
+    "احسب أولاً $BW_{FDM}$ (النمط 1، الخطوات 1-3)",
+    "ثم طبّق مُضاعِف الحامل الرئيسي (الخطوة 4)",
+    "⚠️ أشهر خطأ: نسيان ×2 لحامل AM"]},
+];
+const decisionGrid = document.getElementById('decision-grid');
+decisions.forEach(d => {
+  const cm = colorMap[d.color];
+  const el = document.createElement('div');
+  el.className = `glass rounded-2xl p-5 border-r-4 ${cm.border} card-glow`;
+  el.innerHTML = `
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-xl">${d.icon}</span>
+      <h4 class="font-bold ${cm.text} text-sm sm:text-base">${d.q}</h4>
+    </div>
+    <ul class="space-y-1.5 text-sm text-slate-400 list-disc list-inside">
+      ${d.rows.map(r=>`<li>${r}</li>`).join('')}
+    </ul>
+  `;
+  decisionGrid.appendChild(el);
+});
+
+/* ---------------- TRAPS ---------------- */
+const traps = [
+  {n:1, title:"استخدام (n−1) نطاق حماية بدلاً من n", looks:"\"FDM بـ n قناة، نطاق حماية بين كل قناتين وأسفل الأولى.\"", why:"العدّ البصري للفجوات *بين* القنوات = (n−1).", damage:"نقص حساب الحيز الإجمالي بمقدار نطاق حماية واحد.", correct:"اقرأ المسألة. إن كانت \"بينهما وأسفل الأولى\" → n نطاق. إن كانت \"بين القنوات فقط\" → (n−1) نطاق."},
+  {n:2, title:"استخدام $2f_m$ لكل قناة في FDM من نوع SSB", looks:"FDM بتعدد إرسال SSB-SC، $f_m=4$ kHz. يستخدم الطالب 8 kHz لكل قناة.", why:"عادة DSB تتسرّب إلى حساب SSB.", damage:"الحيز يتضاعف، الإجابة خاطئة.", correct:"تعدد إرسال SSB ← $f_m$ لكل قناة. تعدد إرسال DSB ← $2f_m$ لكل قناة. حدّد نوع تعدد الإرسال أولاً."},
+  {n:3, title:"نسيان مضاعفة حيز حامل AM الرئيسي", looks:"يجد $BW_{FDM}=120$ kHz بشكل صحيح، ويكتب $BW_{tr}=120$ kHz.", why:"مسألة من خطوتين؛ يتوقف الطلاب بعد الخطوة الأولى.", damage:"فقدان ×2 النهائية ← نصف الدرجة أو صفر.", correct:"بعد $BW_{FDM}$، تحقق من نوع الحامل الرئيسي. AM/DSB ← $BW_{tr}=2\\times BW_{FDM}$."},
+  {n:4, title:"الخلط بين $P_c$ و $A^2$", looks:"يُعطى \"طاقة الحامل $P_c=50$ W\". يُعوّض الطالب $P_c$ مباشرة كـ $A^2$.", why:"خلط بين A (السعة) والطاقة.", damage:"خطأ بمعامل 2 ينتشر عبر حساب الطاقة بأكمله.", correct:"$P_c=A^2/2$ دائماً ← $A^2=2P_c=100$. ثم $P_{SSB}=A^2P_f=100\\times P_f$."},
+  {n:5, title:"صيغة طاقة خاطئة لـ SSB-SC", looks:"يكتب الطالب $P_{SSB}=(A^2/2)P_f$ (صيغة DSB).", why:"يحفظ صيغة DSB ويطبّقها في كل مكان.", damage:"$P_{SSB}$ يصبح نصف الإجابة الصحيحة.", correct:"$P_{SSB}=A^2P_f$ (بلا تنصيف لـ SSB). هيلبرت يحفظ الطاقة، لذا يُسهم كل من حدَّي $f(t)\\cos$ و $\\hat f(t)\\sin$ بالتساوي."},
+  {n:6, title:"استخدام صيغة غلاف DSB-LC لأجل SSB-LC", looks:"لأجل SSB-LC، يكتب الطالب $r(t)=A+f(t)$.", why:"صيغة غلاف AM تبدو أبسط وتُحفظ أولاً.", damage:"تعبير غلاف خاطئ تماماً.", correct:"غلاف SSB-LC = $\\sqrt{(A+f(t))^2+(\\hat f(t))^2}$. يجب أن يظهر حد الحامل الجيبي (sin) تحت الجذر."},
+  {n:7, title:"هيلبرت لـ cos هو cos (خطأ!)", looks:"يكتب الطالب $\\hat f(t)=\\cos(\\omega_m t)$ إن كان $f(t)=\\cos(\\omega_m t)$.", why:"يُعامل هيلبرت وكأنه عملية عديمة الأثر.", damage:"اشتقاق غلاف SSB-LC أو إزالة التضمين بأكمله يصبح خاطئاً.", correct:"هيلبرت يُزيح الطور بـ −90°. $\\cos(\\omega t)\\to\\sin(\\omega t)$. $\\sin(\\omega t)\\to-\\cos(\\omega t)$. دائماً."},
+  {n:8, title:"نسيان (1/2) في خرج مزيل التضمين", looks:"يختتم برهان إزالة التضمين بـ $e_o(t)=f(t)$.", why:"الخطوات صحيحة لكن المعامل الناتج عن فرد $\\cos^2(\\omega_c t)=\\frac12[1+\\cos(2\\omega_c t)]$ يُهمَل.", damage:"تدريج خاطئ. البرهان تقنياً غير مكتمل.", correct:"خرج مزيل التضمين التزامني هو $e_o(t)=\\frac12 f(t)$. الـ 1/2 تأتي من فرد $\\cos^2(\\omega_c t)$."},
+  {n:9, title:"حامل FDM من نوع DSB عند حافة النطاق، لا مركزه", looks:"لقنوات DSB، يضع الطالب $f_{c1}$ في بداية النطاق.", why:"عادة SSB-USB (حيث الحامل عند الحافة السفلى فعلاً) تُطبّق على DSB.", damage:"القناة 1 ستمتد أسفل النطاق المُخصّص ← تداخل أو تصميم غير صالح.", correct:"حامل DSB يكون في مركز خانته المُخصّصة. للخانة [16–26] kHz: $f_c=21$ kHz."},
+  {n:10, title:"القول إن SSB ممكن دائماً", looks:"يقول الطالب \"استخدم SSB لصورة التلفاز\" في سؤال عن VSB.", why:"SSB يبدو الأكفأ؛ قيوده غير محفوظة.", damage:"تحديد تطبيق خاطئ؛ فقدان درجات في سؤال مفاهيمي.", correct:"يتطلب SSB مرشّحاً حاد القطع عند $f_c$. إشارات الفيديو تحتوي مركبات تيار مستمر/قريبة منه يُدمّرها هذا المرشّح. VSB هو الحل الوحيد القابل للتطبيق للإشارات عريضة النطاق ذات المحتوى منخفض التردد."},
+  {n:11, title:"استخدام $(f_c\\pm f_m)$ في حسابات الطاقة", looks:"يحاول الطالب استخدام مواقع الترددات في صيغ الطاقة.", why:"مخطط الطيف حاضر في الذهن؛ يخلط بين الموقع الطيفي والطاقة.", damage:"لا صيغة صحيحة مُطبّقة.", correct:"الطاقة تعتمد على السعة (A) وطاقة الرسالة ($P_f$)، وليس على موقع الإشارة في الطيف."},
+];
+const trapsGrid = document.getElementById('traps-grid');
+traps.forEach(t => {
+  const el = document.createElement('div');
+  el.className = 'glass rounded-2xl overflow-hidden border border-rose-500/25 card-glow';
+  el.innerHTML = `
+    <div class="px-5 py-3 bg-rose-500/10 border-b border-rose-500/25 flex items-center gap-2">
+      <span class="text-lg">❌</span>
+      <h4 class="font-bold text-rose-300 text-sm sm:text-base">فخ ${t.n}: ${t.title}</h4>
+    </div>
+    <div class="p-5 space-y-2 text-sm">
+      <p class="text-slate-400"><b class="text-slate-300">كيف يبدو:</b> ${t.looks}</p>
+      <p class="text-slate-400"><b class="text-slate-300">لماذا يقع الطلاب فيه:</b> ${t.why}</p>
+      <p class="text-slate-400"><b class="text-slate-300">الضرر:</b> ${t.damage}</p>
+      <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-emerald-200">
+        <b>✅ الصحيح:</b> ${t.correct}
+      </div>
+    </div>
+  `;
+  trapsGrid.appendChild(el);
+});
+
+const units = [
+  ["$f_m$ مُعطى بالـ kHz، G بالـ kHz","تبقى كل حسابات الحيز بالـ kHz؛ حوّل إلى MHz فقط إن تطلبت الإجابة النهائية ذلك"],
+  ["A مُعطى بالـ V، $R=1\\Omega$","الطاقة = مربع السعة/2 للإشارات الجيبية (مباشرة بالواط)"],
+  ["A مُعطى بالـ V، $R\\ne1\\Omega$","الطاقة = مربع السعة/(2R) — تحقق من نص المسألة"],
+  ["اصطلاح إشارة USB","ناقص: $\\varphi_{USB}=m(t)\\cos-\\hat m(t)\\sin$"],
+  ["اصطلاح إشارة LSB","موجب: $\\varphi_{LSB}=m(t)\\cos+\\hat m(t)\\sin$"],
+  ["هيلبرت لـ cos","= sin (تأخّر طوري 90°)"],
+  ["هيلبرت لـ sin","= −cos (تأخّر طوري 90°)"],
+  ["رسالة \"مطبّعة\" (Normalized)","السعة القصوى = 1؛ $P_f=\\frac12$ لنغمة واحدة"],
+  ["FDM: n نطاق حماية مقابل (n−1)","اقرأ المسألة: \"أسفل الإشارة الأولى\" = n إجمالاً"],
+];
+document.getElementById('units-body').innerHTML = units.map(u=>`
+  <tr><td class="p-3 font-bold text-slate-200">${u[0]}</td><td class="p-3 text-slate-400">${u[1]}</td></tr>
+`).join('');
+
+/* ---------------- WORKED EXAMPLES ---------------- */
+const worked = [
+  {n:1, title:"مقارنة الطاقة (النمط 2)",
+   problem:"إشارة رسالة مطبّعة f(t) بحيز 4 kHz ومتوسط طاقة $P_f=0.5$ W. طاقة الحامل $P_c=50$ W. دليل التضمين $m=0.7$. أوجد الطاقة والحيز لـ SSB-SC وDSB-SC وAM.",
+   steps:[
+     "استخراج A: $P_c$ مُعطاة، وليس A. يجب التحويل قبل استخدام صيغ الطاقة. $P_c=A^2/2\\to A^2=2\\times50=100\\to A=10$ V",
+     "SSB-SC: طبّق F3؛ $P_f$ مُعطاة مسبقاً = 0.5 W. $P_{SSB}=A^2P_f=100\\times0.5=\\mathbf{50}$ W؛ BW = 4 kHz",
+     "DSB-SC: تُطبَّق F4؛ نفس A و $P_f$. $P_{DSB}=(A^2/2)P_f=50\\times0.5=\\mathbf{25}$ W؛ BW = 8 kHz",
+     "AM ($m=0.7$): تُطبَّق F5؛ نحتاج $m^2$ و $P_f$. $P_{AM}=(A^2/2)[1+m^2P_f]=50\\times[1+0.49\\times0.5]=50\\times1.245=\\mathbf{62.25}$ W؛ BW = 8 kHz"],
+   result:"SSB: 50 W / 4 kHz — DSB: 25 W / 8 kHz — AM: 62.25 W / 8 kHz",
+   pattern:{tech:"$P_c\\to A^2\\to$ تطبيق صيغة الطاقة", applies:"كلما أُعطيت $P_c$ وليس A", maps:"النمط 2", change:"لو $m=1.0$ ← $P_{AM}=50\\times[1+0.5]=75$ W (أكثر بـ35% من $m=0.7$)", insight:"$P_{SSB}=2\\times P_{DSB}$ دائماً. و $P_{AM}>P_{SSB}$ عندما $m>0$."}},
+  {n:2, title:"حيز FDM (النمط 1)",
+   problem:"نظام FDM بـ 40 قناة متساوية باستخدام تعدد إرسال SSB-SC. كل قناة = 3.3 kHz. نطاق حماية = 0.7 kHz (بين كل قناتين وأسفل الأولى). الحامل الرئيسي FM بانحراف أقصى $\\Delta f=75$ kHz. أوجد: (أ) $BW_{FDM}$؛ (ب) حيز الإرسال النهائي.",
+   steps:[
+     "تحديد نوع تعدد الإرسال: SSB-SC ← كل قناة تأخذ $f_m=3.3$ kHz (وليس 6.6).",
+     "عدّ نطاقات الحماية: \"بين كل قناتين وأسفل الأولى\" ← n=40 نطاق حماية (وليس 39).",
+     "$BW_{FDM}$: F7 — حيز FDM الكامل. $BW_{FDM}=n\\times f_m+n\\times G=40\\times3.3+40\\times0.7=132+28=\\mathbf{160}$ kHz",
+     "الحيز النهائي بحامل FM: $BW_{FDM}$ هو الرسالة بالنسبة لحامل FM. يجب تطبيق قاعدة كارسون. $BW_{tr}=2(\\Delta f+BW_{FDM})=2(75+160)=2\\times235=\\mathbf{470}$ kHz"],
+   result:"BW_FDM = 160 kHz — BW_tr (FM) = 470 kHz",
+   pattern:{tech:"حساب حيز على مرحلتين", applies:"كلما كان FDM بحامل رئيسي", maps:"النمط 1", change:"لو الحامل الرئيسي = AM ← $BW_{tr}=2\\times160=320$ kHz (وليس 470)", insight:"إشارة FDM المركّبة تصبح \"الرسالة\" بالنسبة للحامل الرئيسي — طبقتان من التضمين."}},
+  {n:3, title:"غلاف SSB-LC (النمط 3)",
+   problem:"حامل $\\cos(\\omega_c t)$ مُضمَّن بـ $f(t)=0.5\\cos(\\omega_m t)$. أوجد وقارن أغلفة AM/DSB-LC و AM/SSB-LC.",
+   steps:[
+     "معطى: $A=1$ (سعة الحامل)، $f(t)=0.5\\cos(\\omega_m t)$ (إذن $m=0.5$).",
+     "غلاف DSB-LC: إن $\\varphi_{AM}=[1+0.5\\cos(\\omega_m t)]\\cos(\\omega_c t)$، إذن: $r_{AM}(t)=1+0.5\\cos(\\omega_m t)$ ← الأقصى=1.5، الأدنى=0.5",
+     "هيلبرت لـ f(t): $\\hat f(t)=0.5\\sin(\\omega_m t)$ [هيلبرت لـ cos = sin]",
+     "غلاف SSB-LC: $r_{SSB}(t)=\\sqrt{(A+f(t))^2+(\\hat f(t))^2}=\\sqrt{(1+0.5\\cos)^2+(0.5\\sin)^2}=\\sqrt{1+\\cos(\\omega_m t)+0.25(\\cos^2+\\sin^2)}=\\sqrt{1.25+\\cos(\\omega_m t)}$",
+     "التحقق من المدى: الأقصى ($\\cos=1$): $\\sqrt{2.25}=1.5$؛ الأدنى ($\\cos=-1$): $\\sqrt{0.25}=0.5$. نفس المدى، شكل مختلف."],
+   result:"نفس المدى (0.5 إلى 1.5) لكلا الغلافين، بأشكال موجية مختلفة",
+   pattern:{tech:"غلاف $I^2+Q^2$ لـ SSB-LC", applies:"كلما طُلب غلاف SSB-LC", maps:"النمط 3", change:"لو $m=2$ (فرط تضمين) ← غلاف AM يصبح سالباً (الأدنى<0) لكن غلاف SSB-LC لا يفعل ذلك أبداً", insight:"كلا الغلافين لهما نفس الأقصى/الأدنى لكن أشكال مختلفة. غلاف SSB-LC مُشوَّه — ليس جيب تمام نقياً."}},
+];
+const workedList = document.getElementById('worked-list');
+worked.forEach(w => {
+  const el = document.createElement('details');
+  el.className = 'glass rounded-2xl overflow-hidden group border border-sky-500/25';
+  el.innerHTML = `
+    <summary class="flex items-center justify-between gap-3 px-6 py-4 bg-sky-500/5">
+      <h4 class="font-black text-sky-300 text-sm sm:text-base">مثال ${w.n} — ${w.title}</h4>
+      <span class="chev text-sky-300">◀</span>
+    </summary>
+    <div class="p-6 space-y-4 border-t border-sky-500/20">
+      <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300"><b class="text-slate-100">المسألة:</b> ${w.problem}</div>
+      <ol class="list-decimal list-inside space-y-3 text-sm text-slate-400">
+        ${w.steps.map(s=>`<li>${s}</li>`).join('')}
+      </ol>
+      <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-sm text-emerald-200"><b>النتائج:</b> ${w.result}</div>
+      <div class="rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/5 p-4 text-sm">
+        <p class="font-bold text-fuchsia-300 mb-2">🔬 النمط العميق</p>
+        <p class="text-slate-400"><b class="text-slate-300">التقنية المُستخدمة:</b> ${w.pattern.tech}</p>
+        <p class="text-slate-400"><b class="text-slate-300">تُطبَّق كلما:</b> ${w.pattern.applies}</p>
+        <p class="text-slate-400"><b class="text-slate-300">يقابل النمط:</b> ${w.pattern.maps}</p>
+        <p class="text-slate-400"><b class="text-slate-300">ماذا لو تغيّر:</b> ${w.pattern.change}</p>
+        <p class="text-slate-400"><b class="text-slate-300">البصيرة غير البديهية:</b> ${w.pattern.insight}</p>
+      </div>
+    </div>
+  `;
+  workedList.appendChild(el);
+});
+
+/* ---------------- STRESS TEST BATTERY ---------------- */
+const stress = [
+  {n:1, diff:"متوسطة", color:"sky",
+   problem:"نظام FDM يخدم 20 قناة صوتية، كل واحدة محدودة بـ 3 kHz. يُستخدم SSB-SC للتعدد بلا نطاقات حماية. إشارة FDM المركّبة تُضمِّن حاملاً رئيسياً AM (DSB-LC). (أ) أوجد $BW_{FDM}$. (ب) أوجد حيز الإرسال النهائي. (ج) إن استُخدم SSB بدلاً من AM للحامل الرئيسي، فما الحيز الجديد؟",
+   parts:[
+     "(أ) $BW_{FDM}$: $n=20$، $f_m=3$ kHz، $G=0$، تعدد إرسال SSB. $BW_{FDM}=n\\times f_m=20\\times3=\\mathbf{60}$ kHz",
+     "(ب) حامل رئيسي AM: AM ← شقان جانبيان. $BW_{tr}=2\\times BW_{FDM}=2\\times60=\\mathbf{120}$ kHz",
+     "(ج) حامل رئيسي SSB: SSB ← شق جانبي واحد. $BW_{tr}=BW_{FDM}=\\mathbf{60}$ kHz (نصف الجزء ب)"],
+   insight:"الأساس الترددي لـ FDM يصبح الرسالة بالنسبة للحامل الرئيسي — طبّق دائماً قاعدة حيز التضمين الخارجي.",
+   mistake:"نسيان الجزء (ب) كلياً واعتبار 60 kHz الإجابة النهائية."},
+  {n:2, diff:"متوسطة", color:"sky",
+   problem:"إشارة رسالة $m(t)=6\\cos(2\\pi\\cdot1000t)$ V تُضمَّن بطريقة SSB بشق علوي على حامل سعته $A=8$ V وتردده $f_c=200$ kHz. (أ) اكتب التعبير الزمني لإشارة USB. (ب) احسب طاقة SSB-SC ($R=1\\Omega$). (ج) لو استُخدم DSB-SC بدلاً منه، فما الطاقة؟",
+   parts:[
+     "(أ) تعبير USB: $m(t)=6\\cos(2\\pi1000t)$؛ هيلبرت: $\\hat m(t)=6\\sin(2\\pi1000t)$. $\\varphi_{USB}=8[6\\cos(2\\pi1000t)]\\cos(2\\pi200000t)-8[6\\sin(2\\pi1000t)]\\sin(2\\pi200000t)=48\\cos(2\\pi1000t)\\cos(2\\pi200000t)-48\\sin(2\\pi1000t)\\sin(2\\pi200000t)=\\mathbf{48\\cos(2\\pi\\cdot201000t)}$ (تردد واحد عند 201 kHz — USB)",
+     "(ب) طاقة SSB-SC: $P_f=\\overline{m^2(t)}=6^2/2=18$ W؛ $A=8\\to A^2=64$. $P_{SSB}=A^2\\times P_f=64\\times18=\\mathbf{1152}$ W",
+     "(ج) طاقة DSB-SC: $P_{DSB}=(A^2/2)\\times P_f=32\\times18=\\mathbf{576}$ W. تحقق: $P_{DSB}=P_{SSB}/2=1152/2=576$ W ✓"],
+   insight:"لأجل نغمة واحدة $m(t)=A_m\\cos(\\omega_m t)$، ينهار USB إلى جيب تمام واحد عند $f_c+f_m$ — تبسيط قوي.",
+   mistake:"نسيان ضرب $m(t)$ بـ A في تعبير SSB قبل استخراج الصيغة أحادية التردد."},
+  {n:3, diff:"صعبة", color:"fuchsia",
+   problem:"أربع إشارات صوتية، كل واحدة محدودة بـ 4.5 kHz، تُعدّد إرسالها بـ FDM باستخدام تضمين SSB-SC. يُوضع نطاق حماية 0.5 kHz بين القنوات المتجاورة فقط (وليس أسفل الأولى). إشارة FDM المركّبة تُضمِّن حامل FM بانحراف أقصى $\\Delta f=50$ kHz. (أ) احسب $BW_{FDM}$. (ب) احسب حيز إرسال FM النهائي بقاعدة كارسون. (ج) إن استُبدل حامل FM بحامل AM ($m_{eff}=0.8$، و $P_c=200$ W)، فما طاقة إرسال AM؟",
+   parts:[
+     "(أ) $BW_{FDM}$: $n=4$، $f_m=4.5$ kHz، $G=0.5$ kHz. نطاقات الحماية: \"بين القنوات المتجاورة فقط\" ← $n-1=3$ نطاق. $BW_{FDM}=4\\times4.5+3\\times0.5=18+1.5=\\mathbf{19.5}$ kHz",
+     "(ب) حيز FM (قاعدة كارسون): $BW_{FM}=2(\\Delta f+BW_{FDM})=2(50+19.5)=2\\times69.5=\\mathbf{139}$ kHz",
+     "(ج) طاقة إرسال AM: $P_c=A^2/2=200\\to A^2=400$. $m_{eff}=0.8$؛ بافتراض تطبيع $P_f=0.5$. $P_{AM}=(A^2/2)[1+m^2P_f]=200[1+0.64\\times0.5]=200\\times1.32=\\mathbf{264}$ W"],
+   insight:"\"بين القنوات المتجاورة فقط\" = (n−1) نطاق حماية — وليس n. ثم يُحيط FM بنتيجة FDM، بينما يُحيط AM بها بشكل مختلف — ثلاث خطوات متداخلة.",
+   mistake:"استخدام n=4 نطاق حماية بدلاً من 3 (تفويت شرط \"فقط بين\")."},
+  {n:4, diff:"صعبة", color:"fuchsia",
+   problem:"إشارة SSB-LC تتشكّل من حامل $A=2$ ورسالة $f(t)=\\cos(\\omega_m t)$. (أ) أوجد غلاف r(t) لإشارة SSB-LC. (ب) أوجد غلاف إشارة AM التقليدية بنفس الحامل ونفس $m\\cdot f(t)=\\cos(\\omega_m t)$ (أي $m=1$). (ج) أثبت عددياً أن كلا الغلافين لهما نفس القيمة العظمى والصغرى. (د) اشرح لماذا يجب استخدام الكشف المتماسك لـ SSB-LC عندما $m>1$، رغم أن الغلاف لا يصبح سالباً أبداً عند $m\\le1$.",
+   parts:[
+     "(أ) غلاف SSB-LC: $f(t)=\\cos(\\omega_m t)\\to\\hat f(t)=\\sin(\\omega_m t)$. $r_{SSB}(t)=\\sqrt{(2+\\cos\\omega_m t)^2+(\\sin\\omega_m t)^2}=\\sqrt{4+4\\cos\\omega_m t+1}=\\mathbf{\\sqrt{5+4\\cos(\\omega_m t)}}$",
+     "(ب) غلاف DSB-LC (AM)، $m=1$: $r_{AM}(t)=A+m\\cdot f(t)=2+\\cos(\\omega_m t)$",
+     "(ج) مقارنة عددية: SSB-LC الأقصى ($\\cos=1$): $\\sqrt9=\\mathbf3$؛ الأدنى ($\\cos=-1$): $\\sqrt1=\\mathbf1$. AM الأقصى: $2+1=\\mathbf3$ ✓؛ الأدنى: $2-1=\\mathbf1$ ✓. نفس المدى — أشكال موجية مختلفة.",
+     "(د) الكشف المتماسك: عندما $m\\le1$ لـ SSB-LC، الغلاف موجب دائماً ويتتبع الرسالة تقريباً. لكن بخلاف AM، غلاف SSB-LC ليس نسخة خطية من f(t) — إنه $\\sqrt{A^2+1+2Af(t)}$ لاخطي. لذا يُدخل الكاشف الغلافي تشويهاً توافقياً حتى عند $m\\le1$. الكشف المتماسك (الضرب بـ cos ثم LPF) يستعيد f(t) تماماً بلا اعتبار لذلك."],
+   insight:"نفس القيم العظمى/الصغرى لا تعني نفس الأشكال الموجية. تشوّه غلاف SSB-LC متأصّل، وليس عيباً — إنه طبيعة الرياضيات.",
+   mistake:"التوقف عند (أ) دون تبسيط $\\sqrt{5+4\\cos}$ بشكل صحيح، أو ادّعاء أن الكشف الغلافي مناسب لـ SSB-LC لأن الغلاف موجب دائماً."},
+  {n:5, diff:"صعبة جداً — متعددة المفاهيم", color:"rose",
+   problem:"تحتاج شركة لإرسال 30 قناة صوتية (كل واحدة محدودة بـ 4 kHz) و5 قنوات بيانات عريضة النطاق (كل واحدة محدودة بـ 20 kHz) في آنٍ واحد عبر وصلة RF واحدة. صمّم نظام FDM ثنائي الطبقة حيث: الطبقة 1: القنوات الصوتية تستخدم تعدد إرسال SSB-SC بنطاق حماية 0.8 kHz بين كل زوج (وأسفل القناة الصوتية الأولى). الطبقة 2: مُركّب FDM الصوتي + 5 قنوات بيانات (SSB-SC، بلا نطاقات حماية بين قنوات البيانات) يُشكّلان الحزمة الأساسية. تستخدم الطبقة 2 حامل AM (DSB-LC) كحامل رئيسي. أوجد: (أ) حيز مُركّب FDM الصوتي للطبقة 1. (ب) حيز الحزمة الأساسية الكاملة للطبقة 2. (ج) حيز الإرسال النهائي.",
+   parts:[
+     "(أ) الطبقة 1 — مُركّب FDM الصوتي: $n_{voice}=30$، $f_{m,voice}=4$ kHz، $G=0.8$ kHz. نطاقات الحماية: \"بين كل زوج وأسفل الأولى\" ← 30 نطاق. $BW_{voice}=30\\times4+30\\times0.8=120+24=\\mathbf{144}$ kHz",
+     "(ب) الطبقة 2 — الحزمة الأساسية الكاملة: تحتوي حزمة الطبقة 2 نوعين من المحتوى: 1) مُركّب FDM الصوتي: 144 kHz. 2) خمس قنوات بيانات (SSB-SC، بلا نطاقات حماية): $5\\times20=100$ kHz. تُعدّد هاتان المجموعتان جنباً إلى جنب: $BW_{baseband}=144+100=\\mathbf{244}$ kHz",
+     "(ج) حيز الإرسال النهائي (حامل AM): الحامل الرئيسي AM/DSB-LC ← ×2. $BW_{tr}=2\\times244=\\mathbf{488}$ kHz"],
+   insight:"عامل مُركّب الطبقة 1 كأنه مجرد قناة أخرى في الطبقة 2. حسابا حيز FDM منفصلان يُغذّيان أحدهما الآخر.",
+   mistake:"(1) استخدام $n-1=29$ نطاق حماية للصوت بدلاً من 30؛ (2) نسيان ×2 لحامل AM في النهاية."},
+];
+const stressList = document.getElementById('stress-list');
+stress.forEach(s => {
+  const cm = colorMap[s.color];
+  const el = document.createElement('details');
+  el.className = `glass rounded-2xl overflow-hidden group border ${cm.border}`;
+  el.innerHTML = `
+    <summary class="flex items-center justify-between gap-3 px-6 py-4 ${cm.bg}">
+      <div class="flex items-center gap-3">
+        <h4 class="font-black ${cm.text} text-sm sm:text-base">مسألة ${s.n}</h4>
+        <span class="badge text-[10px] font-bold border ${cm.border} ${cm.text} rounded-full px-2 py-0.5">${s.diff}</span>
+      </div>
+      <span class="chev ${cm.text}">◀</span>
+    </summary>
+    <div class="p-6 space-y-4 border-t ${cm.border}">
+      <div class="rounded-xl bg-white/5 p-4 text-sm text-slate-300"><b class="text-slate-100">نص المسألة:</b> ${s.problem}</div>
+      <div class="space-y-3 text-sm text-slate-400">${s.parts.map(p=>`<p>${p}</p>`).join('')}</div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="rounded-xl bg-sky-500/10 border border-sky-500/30 p-3 text-sky-200 text-sm"><b>💡 البصيرة الأساسية:</b> ${s.insight}</div>
+        <div class="rounded-xl bg-rose-500/10 border border-rose-500/30 p-3 text-rose-200 text-sm"><b>⚠️ الخطأ الأخطر:</b> ${s.mistake}</div>
+      </div>
+    </div>
+  `;
+  stressList.appendChild(el);
+});
+
+/* ---------------- CONCEPTUAL Q&A ---------------- */
+const qa = [
+  {q:"ما هو تضمين SSB ولماذا طُوِّر؟", a:"يُرسل تضمين SSB شقاً جانبياً واحداً فقط (علوياً أو سفلياً) من إشارة DSB-SC، ويُزيل الشق الآخر والحامل كليةً. طُوِّر لحل مشكلة عدم كفاءة DSB، الذي يُرسل محتوى طيفياً مكرراً — كلا الشقين يحملان نفس المعلومة. SSB يُنصّف الحيز الترددي المطلوب ويُلغي هدر طاقة الحامل، ما يجعله حاسماً لأنظمة الراديو HF بعيدة المدى والهاتف حيث الطيف نادر."},
+  {q:"ما هما طريقتا توليد إشارات SSB؟ قارن بينهما.", a:"طريقة المرشّح: تولّد DSB-SC أولاً، ثم تستخدم مرشّح تمرير نطاقي حاداً جداً للإبقاء على شق واحد. بسيطة من حيث المفهوم لكن صعبة عملياً لأنها تتطلب مرشّحاً بانحدار شديد جداً عند تردد الحامل (غير عملي للترددات المنخفضة القريبة من الصفر). طريقة الإزاحة الطورية تستخدم مُحوِّل هيلبرت (مزيح طور 90°) ومُضمِّنَين حاصل ضربيَّين، ثم تجمع الخرجَين بجامع — USB يستخدم الطرح، LSB يستخدم الجمع. تتجنب هذه الطريقة المرشحات الحادة لكنها تتطلب مزيح طور 90° عريض النطاق يجب أن يحافظ على −90° بالضبط عبر كل ترددات الرسالة، وهو أيضاً متطلب عتادياً صعباً."},
+  {q:"لماذا صيغة طاقة SSB-SC هي $P_{SSB}=A^2P_f$ وليست $A^2P_f/2$ كما في DSB-SC؟", a:"يحتوي DSB-SC حدّاً واحداً فقط: $A\\cdot f(t)\\cdot\\cos(\\omega_c t)$. طاقته $(A^2/2)P_f$ لأن $\\cos^2(\\omega_c t)$ متوسطها ½. أما SSB-SC فيحتوي حدّين: المركبة المتوافقة الطور $A\\cdot f(t)\\cdot\\cos(\\omega_c t)$ والمركبة المتعامدة $A\\cdot\\hat f(t)\\cdot\\sin(\\omega_c t)$. كلاهما يُسهم بطاقة متساوية $(A^2/2)P_f$ لكل منهما، لأن تحويل هيلبرت يحفظ الطاقة. مجموعهما $A^2P_f$. بلا تنصيف — كلتا القناتين تعملان."},
+  {q:"ما هو VSB ولماذا يُستخدم لإرسال صورة التلفاز؟", a:"VSB (الشق الجانبي المتبقي) يُرسل شقاً جانبياً كاملاً بالإضافة إلى \"بقية\" صغيرة من الآخر، ما ينتج عنه حيز ترددي بين W و2W. يُستخدم لإشارات صورة التلفاز لأن إشارات الفيديو تحتوي مركبات تيار مستمر وقريبة منه ذات دلالة (تمثّل السطوع ومستوى التيار المستمر)، والتي سيُدمّرها مرشّح SSB الحاد القطع. يستخدم VSB مرشّحاً ذا انحدار تدريجي يحافظ على هذه المركبات منخفضة التردد الحرجة مع تحقيق كفاءة أفضل من DSB في الحيز الترددي. يُستخدم FM لقناة الصوت لأنه يوفر مناعة ضوضاء أعلى للحيز الضيق للصوت."},
+  {q:"ماذا يحدث لإشارة SSB عندما يكون للمذبذب المحلي خطأ طوري θ؟", a:"مع الخطأ الطوري θ، تُنتج إزالة التضمين التزامنية لـ SSB $e_o(t)=\\frac12[f(t)\\cos\\theta+\\hat f(t)\\sin\\theta]$ بدلاً من $\\frac12f(t)$ المرغوبة. الخرج مزيج من الرسالة الأصلية وتحويل هيلبرت لها — كلما اقترب θ من 90°، ازداد تشوّه الخرج. عند $\\theta=90°$، الخرج هو $\\frac12\\hat f(t)$، الذي لا يُشبه f(t) إطلاقاً. لهذا تحتاج مستقبلات SSB تزامناً دقيقاً جداً للحامل؛ خطأ التردد (الذي يُسبب θ متغيراً باستمرار) أشد ضرراً من إزاحة طورية ثابتة."},
+  {q:"قارن بين SSB و DSB-SC و DSB-LC من حيث الحيز والطاقة والتعقيد.", a:"SSB هو الأكفأ من حيث الحيز الترددي. DSB-LC هو الأبسط في إزالة التضمين. DSB-SC حل وسط بلا هدر طاقة الحامل. (انظر جدول المقارنة أدناه للتفاصيل الكاملة.)"},
+  {q:"ما هو FDM وكيف يُمكّن SSB أنظمة FDM الفعّالة؟", a:"يضع FDM إشارات متعددة في خانات ترددية غير متداخلة بحيث تتشارك قناة واحدة عريضة النطاق في آنٍ واحد. SSB هو مخطط التعدد المُفضَّل لأن كل قناة تشغل $f_m$ Hz فقط (مقابل $2f_m$ لـ DSB)، ما يُتيح ضعف عدد القنوات في نفس الحيز الترددي. مثلاً، 1200 قناة صوتية بـ 4 kHz لكل واحدة تحتاج 4.8 MHz باستخدام SSB لكن 9.6 MHz باستخدام DSB. كان هذا أساس شبكة الهاتف العمومية التناظرية."},
+  {q:"لماذا يكون الحيز النهائي لنظام FDM يستخدم قنوات SSB وحاملاً رئيسياً AM يساوي $2\\times BW_{FDM}$؟", a:"بعد تعدد إرسال SSB، تصبح إشارة FDM المركّبة \"الرسالة\" بالنسبة للحامل الرئيسي. عندما يستخدم ذلك الحامل تضمين AM (DSB-LC)، يُعامل $BW_{FDM}$ كحيز رسالته وينتج شقاً جانبياً علوياً وسفلياً للإشارة المركّبة — ما يُضاعف الطيف المشغول. يشغل الإرسال النهائي $2\\times BW_{FDM}$ حول تردد الحامل الرئيسي. هذا التضمين ثنائي المستوى (SSB في المستوى 1، AM في المستوى 2) هو سبب وجوب عدم نسيان معامل 2."},
+  {q:"ما هو تحويل هيلبرت وما هي خصائصه الأساسية؟", a:"تحويل هيلبرت لإشارة f(t)، ويُرمز له بـ $\\hat f(t)$، يُزيح طور كل مركبة ترددية بمقدار −90° بالضبط دون تغيير السعات. الخصائص الأساسية: (1) هيلبرت لـ $\\cos(\\omega t)=\\sin(\\omega t)$؛ (2) هيلبرت لـ $\\sin(\\omega t)=-\\cos(\\omega t)$؛ (3) حفظ الطاقة — $\\overline{\\hat f^2(t)}=\\overline{f^2(t)}=P_f$؛ (4) تطبيق هيلبرت مرتين يُعيد سالب الإشارة الأصلية. هذه الخصائص ضرورية لتوليد SSB (طريقة الإزاحة الطورية)، وحساب غلاف SSB-LC، وإثبات صيغة طاقة SSB."},
+  {q:"لماذا يكون غلاف SSB-LC لاخطياً بينما غلاف AM/DSB-LC خطي؟", a:"AM/DSB-LC: $\\varphi(t)=A[1+m\\cdot f(t)]\\cos(\\omega_c t)$. الغلاف هو مباشرة القوس المضروب: $r(t)=A+m\\cdot f(t)$ — نسخة خطية (مباشرة) من f(t). SSB-LC: $\\varphi(t)=[A+f(t)]\\cos(\\omega_c t)\\mp\\hat f(t)\\sin(\\omega_c t)$. هناك مركبتان — جزء I (جيب التمام) وجزء Q (الجيب). الغلاف = $\\sqrt{I^2+Q^2}$، وهو ما يُدخل جذراً تربيعياً وحدوداً متقاطعة، فيجعله لاخطياً. حتى مع تطابق القيم القصوى والدنيا، يختلف شكل غلاف SSB-LC عن f(t)، وهذا سبب إدخال الكشف الغلافي للتشويه."},
+  {q:"ما هي ميزة الحيز الترددي لـ SSB على DSB لرسالة نغمة واحدة $m(t)=A_m\\cos(\\omega_m t)$؟", a:"تشغل إشارة DSB-SC لنغمة واحدة خطين طيفيين عند $f_c\\pm f_m$، بامتداد حيز $2f_m$. ينقل SSB واحداً فقط من هذين ($f_c+f_m$ أو $f_c-f_m$)، منتجاً خطاً طيفياً واحداً — حيز يكاد يكون صفراً (طيف نقطي) لنغمة واحدة، أو $f_m$ لرسالة متعددة الترددات محدودة الحيز. لرسالة محدودة الحيز بأعلى تردد $f_m$، حيز SSB = $f_m$، وهو بالضبط نصف حيز DSB البالغ $2f_m$."},
+  {q:"متى يكون عدد نطاقات الحماية n مقابل (n−1)؟", a:"يعتمد عدد نطاقات الحماية كلياً على مكان وضع المسألة لنطاق الحماية الأول. إن وُضعت نطاقات الحماية \"بين كل زوج من القنوات وأسفل القناة الأولى\" — العدد = n (واحد لكل قناة). إن وُضعت \"بين القنوات المتجاورة فقط\" — العدد = n−1 (فقط الفجوات، بلا نطاق حماية عند الحافة). اقرأ نص المسألة وحدّد ما إذا كانت القناة الأولى تحصل على نطاق حماية أسفلها."},
+];
+const qaList = document.getElementById('qa-list');
+qa.forEach((item, i) => {
+  const el = document.createElement('details');
+  el.className = 'glass rounded-2xl overflow-hidden group border border-white/10';
+  el.innerHTML = `
+    <summary class="flex items-center justify-between gap-3 px-5 py-4 hover:bg-white/5">
+      <div class="flex items-center gap-3">
+        <span class="badge text-xs font-bold text-slate-400 border border-white/15 rounded-full px-2.5 py-0.5">Q${i+1}</span>
+        <h4 class="font-bold text-slate-100 text-sm sm:text-base">${item.q}</h4>
+      </div>
+      <span class="chev text-slate-400">◀</span>
+    </summary>
+    <div class="px-5 pb-5 pt-1 border-t border-white/10">
+      <p class="text-sm text-slate-400 leading-8">${item.a}</p>
+    </div>
+  `;
+  qaList.appendChild(el);
+});
+</script>
+
+</body>
+</html>
